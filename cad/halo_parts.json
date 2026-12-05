@@ -1,0 +1,533 @@
+{
+ "parts": {
+  "strap": {
+   "kind": "strap",
+   "title": "Strap",
+   "does": "38 mm band that carries everything around the waist.",
+   "partno": "design",
+   "size": "38 \u00d7 2 mm",
+   "source": "DESIGN, unsourced",
+   "layer": 0.0,
+   "step": 0
+  },
+  "shell_inner": {
+   "kind": "shell_inner",
+   "title": "Main pod tray",
+   "does": "Body-side half of the main pod. Holds the back motor against the body and all boards on two layers.",
+   "partno": "design",
+   "size": "curved to a 90 cm waist",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 10
+  },
+  "shell_cover": {
+   "kind": "shell_cover",
+   "title": "Main pod cover",
+   "does": "Outer half of the main pod. Carries the button plunger, the light window and the engraved logo. Snaps onto the tray.",
+   "partno": "design",
+   "size": "printed or moulded plastic",
+   "source": "DESIGN",
+   "layer": 3.2,
+   "step": 1
+  },
+  "lightpipe": {
+   "kind": "lightpipe",
+   "title": "Light pipe",
+   "does": "Clear rod that carries light from the Feather's own RGB LED to the cover: charging, connected, low battery.",
+   "partno": "design",
+   "size": "\u00d82.4 mm",
+   "source": "DESIGN",
+   "layer": 2.6,
+   "step": 2
+  },
+  "plunger": {
+   "kind": "plunger",
+   "title": "Button plunger",
+   "does": "Pushes the Feather's onboard button through the cover: on/off and pause. Which onboard button is BOOT is still to verify.",
+   "partno": "design",
+   "size": "\u00d83.0 mm, 0.8 mm proud",
+   "source": "DESIGN",
+   "layer": 2.6,
+   "step": 2
+  },
+  "lra_back": {
+   "kind": "lra",
+   "title": "Back vibration motor (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.4,
+   "step": 9
+  },
+  "battery": {
+   "kind": "battery",
+   "title": "LiPo battery",
+   "does": "Protected 1200 mAh cell. Charged through the Feather's USB-C port.",
+   "partno": "Adafruit 258",
+   "size": "62.3 \u00d7 35.3 \u00d7 5.3 mm (datasheet max)",
+   "source": "adafruit.com/product/258",
+   "layer": 1.0,
+   "step": 8
+  },
+  "drv0": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 1.0,
+   "step": 6
+  },
+  "drv1": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 1.0,
+   "step": 6
+  },
+  "bno085": {
+   "kind": "bno",
+   "title": "Compass / IMU BNO085",
+   "does": "Gives the band its own heading. Kept far from the battery and the motor magnets.",
+   "partno": "Adafruit 4754",
+   "size": "25.6 \u00d7 22.7 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/4754",
+   "layer": 1.0,
+   "step": 7
+  },
+  "drv2": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 1.0,
+   "step": 6
+  },
+  "feather": {
+   "kind": "feather",
+   "title": "Feather ESP32-S3 (brain)",
+   "does": "Runs the firmware, talks to the phone over Bluetooth, charges the battery over USB-C and reports battery level.",
+   "partno": "Adafruit 5477",
+   "size": "52.3 \u00d7 22.7 \u00d7 7.2 mm",
+   "source": "adafruit.com/product/5477",
+   "layer": 2.0,
+   "step": 3
+  },
+  "mux": {
+   "kind": "mux",
+   "title": "I2C multiplexer",
+   "does": "Gives each motor driver its own I2C channel, because all DRV2605L chips share one fixed address.",
+   "partno": "Adafruit 2717",
+   "size": "30.6 \u00d7 17.6 \u00d7 2.7 mm",
+   "source": "adafruit.com/product/2717",
+   "layer": 2.0,
+   "step": 4
+  },
+  "drv3": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 2.0,
+   "step": 5
+  },
+  "drv4": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 2.0,
+   "step": 5
+  },
+  "drv5": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 2.0,
+   "step": 5
+  },
+  "drv6": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 2.0,
+   "step": 5
+  },
+  "drv7": {
+   "kind": "drv",
+   "title": "Motor driver DRV2605L",
+   "does": "Drives one vibration motor with crisp, tuned pulses. Eight of them, one per motor.",
+   "partno": "Adafruit 2305",
+   "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
+   "source": "adafruit.com/product/2305",
+   "layer": 2.0,
+   "step": 5
+  },
+  "motor_pod0": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip0": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra0": {
+   "kind": "lra",
+   "title": "Vibration motor 0 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod1": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip1": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra1": {
+   "kind": "lra",
+   "title": "Vibration motor 1 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod2": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip2": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra2": {
+   "kind": "lra",
+   "title": "Vibration motor 2 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod3": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip3": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra3": {
+   "kind": "lra",
+   "title": "Vibration motor 3 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod5": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip5": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra5": {
+   "kind": "lra",
+   "title": "Vibration motor 5 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod6": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip6": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra6": {
+   "kind": "lra",
+   "title": "Vibration motor 6 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "motor_pod7": {
+   "kind": "motor_pod",
+   "title": "Motor pod",
+   "does": "Small housing that holds one motor against the body.",
+   "partno": "design",
+   "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "clip7": {
+   "kind": "clip",
+   "title": "Strap clip",
+   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "partno": "design",
+   "size": "6 mm wide",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 11
+  },
+  "lra7": {
+   "kind": "lra",
+   "title": "Vibration motor 7 (LRA)",
+   "does": "Coin linear resonant actuator. The one that buzzes shows the direction to walk.",
+   "partno": "Vybronics VG1040003D",
+   "size": "\u00d810 \u00d7 4.05 mm",
+   "source": "Vybronics datasheet",
+   "layer": 0.8,
+   "step": 11
+  },
+  "buckle": {
+   "kind": "buckle",
+   "title": "Buckle",
+   "does": "Closes the band. Sits between motor 0 (front) and motor 1.",
+   "partno": "design",
+   "size": "30 \u00d7 44 \u00d7 4 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
+  }
+ },
+ "steps": [
+  {
+   "n": 1,
+   "text": "Take off the cover",
+   "parts": [
+    "shell_cover"
+   ]
+  },
+  {
+   "n": 2,
+   "text": "Lift out the light pipe and button plunger",
+   "parts": [
+    "lightpipe",
+    "plunger"
+   ]
+  },
+  {
+   "n": 3,
+   "text": "Remove the Feather ESP32-S3, the brain",
+   "parts": [
+    "feather"
+   ]
+  },
+  {
+   "n": 4,
+   "text": "Remove the I2C multiplexer",
+   "parts": [
+    "mux"
+   ]
+  },
+  {
+   "n": 5,
+   "text": "Remove the 5 outer motor drivers",
+   "parts": [
+    "drv3",
+    "drv4",
+    "drv5",
+    "drv6",
+    "drv7"
+   ]
+  },
+  {
+   "n": 6,
+   "text": "Remove the 3 inner motor drivers",
+   "parts": [
+    "drv0",
+    "drv1",
+    "drv2"
+   ]
+  },
+  {
+   "n": 7,
+   "text": "Remove the compass (IMU)",
+   "parts": [
+    "bno085"
+   ]
+  },
+  {
+   "n": 8,
+   "text": "Remove the battery",
+   "parts": [
+    "battery"
+   ]
+  },
+  {
+   "n": 9,
+   "text": "Remove the back vibration motor",
+   "parts": [
+    "lra_back"
+   ]
+  },
+  {
+   "n": 10,
+   "text": "Slide the main pod tray off the strap",
+   "parts": [
+    "shell_inner"
+   ]
+  },
+  {
+   "n": 11,
+   "text": "Slide off the 7 motor pods (pod, motor, clip)",
+   "parts": [
+    "motor_pod0",
+    "lra0",
+    "clip0",
+    "motor_pod1",
+    "lra1",
+    "clip1",
+    "motor_pod2",
+    "lra2",
+    "clip2",
+    "motor_pod3",
+    "lra3",
+    "clip3",
+    "motor_pod5",
+    "lra5",
+    "clip5",
+    "motor_pod6",
+    "lra6",
+    "clip6",
+    "motor_pod7",
+    "lra7",
+    "clip7"
+   ]
+  },
+  {
+   "n": 12,
+   "text": "Remove the buckle; the strap is left",
+   "parts": [
+    "buckle"
+   ]
+  }
+ ],
+ "info": {
+  "waist_mm": 900.0,
+  "R": 143.24,
+  "rho": 145.24,
+  "a0": -0.43,
+  "a1": 0.49,
+  "r_out": 169.11,
+  "yc": 0.0,
+  "pod_len_arc": 134.01,
+  "pod_thick": 23.87,
+  "pod_height": 47.0,
+  "pod_gap_max": 0.0,
+  "pod_half_angle_deg": 28.32,
+  "layer_a": 9.53,
+  "layer_b": 10.34
+ }
+}

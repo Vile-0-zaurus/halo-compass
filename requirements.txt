@@ -1,0 +1,5 @@
+# Python 3.11+. CPU only, no GPU needed.
+build123d==0.13.0
+trimesh==5.2.2
+matplotlib==3.11.2
+numpy==2.5.5

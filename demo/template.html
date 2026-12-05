@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halo Compass, opened up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise product showcase, calm and technical, honest labels
+   IDEA: a product opened up on a bench: turntable, teardown steps, part tags
+   PICTURE: the real CAD belt with real Adafruit boards, under studio light
+   COLOUR and TYPE: graphite night stage, white cover, graphite tray, one signal red; Space Grotesk + Inter
+   LAYOUT: stage first and large, mode pills above, live side panel, simulator below */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0c1015);--panel:light-dark(#ffffff,#141a21);--line:light-dark(#d5dbe2,#232c36);--ink:light-dark(#121820,#e8edf2);--mute:light-dark(#5b6672,#8b97a4);--red:#e5383b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1320px;margin:0 auto}
+header h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0;text-wrap:balance;font-weight:600}
+header p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font:500 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.key{border-color:var(--red)}
+.pill:focus-visible,button:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;margin-top:18px}
+.fig{position:relative;min-height:560px;border-radius:18px;overflow:hidden;background:#0b0f14;color:#aeb8c3;touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.hint{position:absolute;left:14px;bottom:12px;font-size:13px;color:#8b97a4;pointer-events:none;max-width:70%}
+.status{position:absolute;right:14px;bottom:12px;font-size:13px;color:#8b97a4}
+.tag{position:absolute;left:14px;top:12px;font:600 13px Inter,sans-serif;color:#e8edf2;background:rgba(229,56,59,.18);border:1px solid rgba(229,56,59,.5);padding:4px 10px;border-radius:999px}
+.tools{position:absolute;right:12px;top:10px;display:flex;gap:6px}
+.tbtn{font:500 13px Inter,sans-serif;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #2b3540;background:rgba(20,26,33,.85);color:#e8edf2;cursor:pointer}
+.tip{position:absolute;pointer-events:none;width:270px;background:rgba(17,22,28,.96);color:#e8edf2;border:1px solid #2f3a46;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.tip b{display:block;font:600 14px "Space Grotesk",sans-serif;margin-bottom:3px}
+.tip .d{color:#b9c3cd;margin:0 0 6px}
+.tip dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:0}.tip dt{color:#8b97a4}.tip dd{margin:0;text-align:right;overflow-wrap:anywhere}
+.side{display:grid;gap:12px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 6px;font-weight:600}
+.card p{margin:0;color:var(--mute);font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:8px 0 0}
+.kv dt{color:var(--mute)}.kv dd{margin:0;text-align:right;white-space:nowrap}
+.num{font-size:28px;font-weight:600;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps{display:none}.steps.on{display:block}
+.stepno{font:600 40px "Space Grotesk",sans-serif;line-height:1}
+.steptext{font-size:15px;margin:6px 0 10px;min-height:44px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:500 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.sim{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.dial{width:220px;height:220px;touch-action:none;cursor:grab}
+.ctl{display:grid;gap:14px}
+label{font-size:14px;color:var(--mute);display:flex;justify-content:space-between}
+.read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.read div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.read span{display:block;font-size:13px;color:var(--mute)}
+.read b{font:600 22px "Space Grotesk",sans-serif}
+footer{color:var(--mute);font-size:13px}footer a{color:inherit}
+.sec h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px}.sec>p.lead{margin:0 0 20px;color:var(--mute);max-width:70ch}
+.how{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.hsteps{display:grid;gap:12px}
+.hstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.hstep[aria-pressed=true]{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.hstep b{display:block;font:600 17px "Space Grotesk",sans-serif}.hstep span{color:var(--mute);font-size:14px}
+.hstep .hn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 18px "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg)}
+.phone{width:300px;max-width:100%;aspect-ratio:9/19;border-radius:42px;background:#0d1116;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 0 0 2px #2a323c;justify-self:center}
+.screen{height:100%;border-radius:32px;background:#f6f7f9;color:#121820;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.sbar{display:flex;justify-content:space-between;padding:10px 20px 4px;font:600 12px Inter,sans-serif}
+.sbody{padding:10px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.sbody h3{font:600 20px "Space Grotesk",sans-serif;margin:4px 0 0}
+.bubble{background:#121820;color:#fff;border-radius:16px 16px 4px 16px;padding:10px 12px;align-self:flex-end;max-width:85%}
+.opt{background:#fff;border:1px solid #dde2e8;border-radius:14px;padding:10px 12px}.opt b{display:block;font-size:14px}.opt span{color:#5b6672;font-size:12.5px}
+.opt.pick{border-color:#e5383b;box-shadow:0 0 0 1px #e5383b inset}
+.mic{margin-top:auto;align-self:center;width:56px;height:56px;border-radius:50%;background:#e5383b;display:grid;place-items:center;color:#fff;font:600 13px Inter,sans-serif}
+.navcard{background:#121820;color:#fff;border-radius:16px;padding:14px}.navcard .big{font:600 30px "Space Grotesk",sans-serif}
+.mini{display:block;margin:6px auto 0}
+.sample{font-size:11px;color:#8b97a4;text-align:center}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.feat .card b{display:block;font:600 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+table.specs{width:100%;border-collapse:collapse;font-size:15px}
+.specs th,.specs td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.specs th{color:var(--mute);font-weight:500;width:34%}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.files a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.files a b{display:block}.files a span{color:var(--mute);font-size:13px}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:600px){.feat{grid-template-columns:minmax(0,1fr)}.specs th{width:42%}.tools{top:auto;bottom:10px;right:10px;flex-wrap:wrap;justify-content:flex-end}.status{right:auto;left:14px;bottom:56px}.fig{min-height:420px}.sim{grid-template-columns:minmax(0,1fr);justify-items:center}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.tip{width:210px}.hint{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="band">
+  <h1>Halo Compass, opened up</h1>
+  <p>A waist band that guides you by touch. Eight small motors circle your waist; the one that buzzes points the way, so your phone stays in your pocket. Concept design: real CAD model, real circuit boards, every size from a datasheet.</p>
+  <div class="pills" id="pills" role="toolbar" aria-label="View"></div>
+</header>
+
+<section class="band" style="padding-top:0">
+  <div class="stage">
+    <div class="fig" id="fig">
+      <div class="tag" id="tag" hidden>Motor 1 buzzing · front-right</div>
+      <div class="tools">
+        <button class="tbtn" id="bodyBtn">On body: on</button>
+        <button class="tbtn" id="shellBtn">Shell: auto</button>
+        <button class="tbtn" id="spinBtn">Turntable: on</button>
+        <button class="tbtn" id="resetBtn">Reset view</button>
+      </div>
+      <div class="tip" id="tip" hidden></div>
+      <div class="hint">Drag to rotate · scroll to zoom where you point · right-drag to pan · point at a part for details · double-click to focus</div>
+      <div class="status" id="status">Loading model…</div>
+    </div>
+    <aside class="side">
+      <div class="card steps" id="steps">
+        <div class="row" style="justify-content:space-between"><span style="color:var(--mute);font-size:14px">Teardown step</span><span style="color:var(--mute);font-size:14px" id="stepOf">0 / 12</span></div>
+        <div class="stepno" id="stepNo">0</div>
+        <div class="steptext" id="stepText">Fully assembled. Press Next to take it apart.</div>
+        <input type="range" id="stepSlider" min="0" max="12" value="0" aria-label="Teardown step">
+        <div class="row"><button class="btn" id="backBtn">◀ Assemble</button><button class="btn primary" id="nextBtn">Take apart ▶</button></div>
+      </div>
+      <div class="card" id="info"><h2>Overview</h2><p>Loading…</p></div>
+      <div class="stats">
+        <div class="card"><div class="num">8</div><p>motors, 45° apart</p></div>
+        <div class="card"><div class="num" id="nParts">–</div><p>parts in the CAD model</p></div>
+        <div class="card"><div class="num" id="thick">–</div><p>mm main pod thickness</p></div>
+        <div class="card"><div class="num">6/6</div><p>fit checks pass</p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="band sec" id="how">
+  <h2>How it works</h2>
+  <p class="lead">Ask for a place, pick one, then walk. The app plans the route; the band turns it into a buzz on the side you should go.</p>
+  <div class="how">
+    <div class="hsteps" id="hsteps">
+      <button class="hstep" data-s="0" aria-pressed="true"><span class="hn">1</span><span><b>Ask</b><span>Say what you want, like "a quiet café with a view". The phone does the talking, not the band.</span></span></button>
+      <button class="hstep" data-s="1"><span class="hn">2</span><span><b>Choose</b><span>The app shows 2–3 real places from a maps database, each with one line on when to pick it. The AI ranks; it never invents places or routes.</span></span></button>
+      <button class="hstep" data-s="2"><span class="hn">3</span><span><b>Walk and feel</b><span>Phone in your pocket. The band knows which way you face and buzzes the motor that points along the route.</span></span></button>
+    </div>
+    <div class="phone" aria-label="Companion app concept"><div class="screen"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="sbody" id="sbody"></div></div></div>
+  </div>
+</section>
+
+<section class="band sec">
+  <h2>Built for walking, not looking</h2>
+  <p class="lead">Every choice follows the research in the spec: direction by location only, short pulses, nothing to read.</p>
+  <div class="feat">
+    <div class="card"><b>Eyes up</b><p>Direction is felt at the waist, so you watch the street, not a screen.</p></div>
+    <div class="card"><b>One motor, one meaning</b><p>8 motors, 45° apart. In studies, location on a waist belt was understood without training.</p></div>
+    <div class="card"><b>Its own compass</b><p>A BNO085 sensor tracks which way you face, so turning your body updates the buzz instantly.</p></div>
+    <div class="card"><b>Charges like a phone</b><p>USB-C in the end of the pod, a status light, one button. No screen by design.</p></div>
+  </div>
+</section>
+
+<section class="band sec">
+  <h2>Specifications</h2>
+  <p class="lead">Measured from the CAD model and official datasheets. Anything not yet measured says so.</p>
+  <table class="specs"><tbody id="specs"></tbody></table>
+</section>
+
+<section class="band">
+  <h2 style="font-size:28px;margin:0 0 4px">Try it: which motor buzzes?</h2>
+  <p style="margin:0 0 18px;color:var(--mute)">Drag the red arrow to set where you want to go. Turn the wearer with the slider. The band subtracts its own compass heading and fires the nearest of 8 motors.</p>
+  <div class="sim">
+    <svg class="dial" id="dial" viewBox="-110 -110 220 220" role="slider" aria-label="Target bearing" tabindex="0"></svg>
+    <div class="ctl">
+      <label for="heading"><span>Wearer facing (compass heading)</span><b id="hVal">0°</b></label>
+      <input type="range" id="heading" min="0" max="359" value="0">
+      <div class="read">
+        <div><span>Target bearing</span><b id="rT">60°</b></div>
+        <div><span>Relative to body</span><b id="rR">60°</b></div>
+        <div><span>Motor firing</span><b id="rM">1</b></div>
+        <div><span>Felt at</span><b id="rS">front-right</b></div>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--mute)">Rule from the spec: relative = target − heading, rounded to the nearest 45° sector. Pulse timing here is illustrative; the real timing is still to be tuned in user tests.</p>
+    </div>
+  </div>
+</section>
+
+__FILES__
+<footer class="band">Concept design, not prototype-validated. Waist 90 cm, 1200 mAh battery. Board 3D models © Adafruit Industries, MIT license (<a href="https://github.com/adafruit/Adafruit_CAD_Parts">Adafruit_CAD_Parts</a>); the Feather is shown with model 5323, the same board as 5477; the motor-driver model is an older, smaller board revision. Mux and battery are drawn simplified. Housings, strap, buckle, clips, light pipe and plunger are design choices. App screens are a concept mockup with sample content. Studio lighting: CC0 HDRI via pmndrs/assets (Poly Haven).</footer>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
+
+const GLB_B64 = "__GLB__";
+const HDRI_B64 = "__HDRI__";
+const META = __META__;
+const $ = id => document.getElementById(id);
+const fig = $("fig"), status = $("status"), tip = $("tip");
+const SECT = ["front","front-right","right","back-right","back","back-left","left","front-left"];
+const MODES = {
+  overview:{t:"Overview",d:"The band sits on the waist. The main pod at the back holds the electronics; seven small pods hold one motor each and slide along the strap.",kv:[["Waist (model)","90 cm"],["Main pod","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Motor pod","18.9 × 15 × 9.45 mm"],["Max gap to body","4.8 mm (70–120 cm)"]],match:null},
+  pod:{t:"Main pod",d:"Two halves: a graphite tray against the body and a white cover. USB-C in the end wall, a light window and a button on the cover.",kv:[["Size","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Inner radius","145.2 mm"],["Wall","2.0 mm (design)"],["Ports","USB-C, light, button"]],match:k=>!/motor_pod|clip|strap|buckle|^lra$/.test(k)},
+  brain:{t:"Brain + battery",d:"Feather ESP32-S3 on the outer layer, so its USB-C port, RGB LED and button reach the cover. Battery on the inner layer.",kv:[["MCU board","Adafruit 5477"],["3D model shown","5323 (same board)"],["Battery","1200 mAh, Adafruit 258"],["Charging","USB-C on the Feather"]],match:k=>/feather|battery|lightpipe|plunger/.test(k)},
+  drv:{t:"8 motor drivers",d:"One DRV2605L per motor: 5 on the outer layer, 3 on the inner. The mux gives each its own I2C channel.",kv:[["Part","Adafruit 2305"],["Qty","8"],["Board (current)","25.8 × 17.8 × 4.6 mm"],["3D model shown","older revision"]],match:k=>/drv|mux/.test(k)},
+  imu:{t:"Compass (IMU)",d:"BNO085 at the far end of the inner layer, away from the battery and the motor magnets.",kv:[["Part","Adafruit 4754"],["Board","25.6 × 22.7 × 4.6 mm"],["To nearest motor","≥ 45 mm"],["Magnet effect","to verify by test"]],match:k=>/bno/.test(k)},
+  motors:{t:"Vibration motors",d:"Vybronics coin LRAs, one every 45°. Motor 0 at the navel; motor 4 lives inside the main pod.",kv:[["Part","VG1040003D"],["Size","Ø10 × 4.05 mm"],["Qty","8"],["Spacing at 90 cm","11.25 cm"]],match:k=>/lra|motor_pod|clip/.test(k)},
+  explode:{t:"Exploded view",d:"Layers move outward from the body: back motor, inner layer, outer layer, light pipe and plunger, cover.",kv:[["Layers","2 + cover"],["Overlaps","none (checked)"],["Strap cut","none (checked)"],["Boards in pockets","11 checked"]],match:null},
+  apart:{t:"Take it apart",d:"Step through the teardown. Back reassembles it. Point at any part for what it is.",kv:[["Steps","12"],["Order","outside to inside"],["Numbers","match blueprint sheet 02"],["Removed parts","float out and fade"]],match:null},
+};
+let mode = "overview", target = 60, heading = 0, spin = true, spinWanted = true, seeThrough = "auto";
+let explodeT = 0, explodeGoal = 0, step = 0;
+
+/* ---------- UI: pills ---------- */
+$("pills").innerHTML = Object.entries(MODES).map(([k, m]) => `<button class="pill${k === "apart" ? " key" : ""}" data-k="${k}">${m.t}</button>`).join("");
+$("pills").addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) setMode(b.dataset.k); });
+$("nParts").textContent = Object.keys(META.parts).length;
+$("thick").textContent = META.info.pod_thick.toFixed(1);
+
+/* ---------- renderer, scene ---------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.AgXToneMapping;
+renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+fig.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+{ const c = document.createElement("canvas"); c.width = 16; c.height = 512; const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#26303b"); gr.addColorStop(.55, "#141a21"); gr.addColorStop(1, "#090c10");
+  g.fillStyle = gr; g.fillRect(0, 0, 16, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t; }
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+scene.environmentIntensity = 0.9;
+try {   // studio HDRI (CC0) for realistic reflections; RoomEnvironment stays as the fallback
+  const buf = Uint8Array.from(atob(HDRI_B64), c => c.charCodeAt(0)).buffer;
+  const d = new EXRLoader().parse(buf);
+  const t = new THREE.DataTexture(d.data, d.width, d.height, d.format, d.type);
+  t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.LinearSRGBColorSpace; t.flipY = false; t.needsUpdate = true;
+  t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = false;
+  scene.environment = pmrem.fromEquirectangular(t).texture; scene.environmentIntensity = 1.0;
+} catch (e) { console.log("HDRI fallback", e); }
+const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+camera.position.set(4.4, 2.6, 4.9);
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: true, dampingFactor: 0.08, rotateSpeed: 0.7, zoomSpeed: 0.9, zoomToCursor: true,
+  minDistance: 0.45, maxDistance: 9, maxPolarAngle: Math.PI * 0.47, screenSpacePanning: true });
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(2.5, 5, 2);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 4; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 0.5, far: 12 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xa9c2ff, 0.8); rim.position.set(-4, 2, -3); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x1a1f26, 0.25));
+
+const composer = null;   // ambient occlusion tried and dropped: it mis-renders sprites; real shadows ground the model
+
+/* ground: compass rose, real shadow, soft contact blob */
+const world = new THREE.Group(); scene.add(world);
+const FLOOR = -0.35;
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: 0.35 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = FLOOR; ground.receiveShadow = true; world.add(ground);
+const rose = new THREE.Group(); rose.position.y = FLOOR + 0.002; world.add(rose);
+{ const ring = new THREE.Mesh(new THREE.RingGeometry(1.95, 1.97, 160), new THREE.MeshBasicMaterial({ color: 0x6b7785, transparent: true, opacity: .5 }));
+  ring.rotation.x = -Math.PI / 2; rose.add(ring);
+  for (let i = 0; i < 72; i++) { const a = i * Math.PI / 36, l = i % 18 === 0 ? .16 : i % 2 === 0 ? .07 : .04;
+    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(Math.sin(a) * 1.96, 0, -Math.cos(a) * 1.96), new THREE.Vector3(Math.sin(a) * (1.96 - l), 0, -Math.cos(a) * (1.96 - l))]);
+    rose.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x6b7785, transparent: true, opacity: .7 }))); }
+  const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+  x.fillStyle = "#8b97a4"; x.font = "600 84px Space Grotesk, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("N", 64, 68);
+  const n = new THREE.Mesh(new THREE.PlaneGeometry(.22, .22), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+  n.rotation.x = -Math.PI / 2; n.position.set(0, 0, -2.18); rose.add(n); }
+const arrowArm = new THREE.Group(); rose.add(arrowArm);
+{ const a = new THREE.Mesh(new THREE.ConeGeometry(.07, .26, 24), new THREE.MeshBasicMaterial({ color: 0xe5383b }));
+  a.rotation.x = -Math.PI / 2; a.position.set(0, 0, -1.78); arrowArm.add(a); }
+const wearer = new THREE.Group(); world.add(wearer);
+let bodyOn = true, body = null, floorY = FLOOR, introT = 0, introStart = 0;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function makeBody(Rw) {   // abstract product-display torso: circular at the band, softer ellipse above and below
+  const prof = [[0.001, -1.55], [0.86, -1.55], [1.02, -1.25], [1.07, -0.85], [1.03, -0.45], [0.985, -0.08], [0.985, 0.08], [1.0, 0.45],
+                [1.1, 0.95], [1.14, 1.35], [1.05, 1.7], [0.72, 1.95], [0.36, 2.05], [0.3, 2.25], [0.001, 2.27]];
+  const pts = prof.map(([r, y]) => new THREE.Vector2(r * Rw, y * Rw));
+  const g = new THREE.LatheGeometry(pts, 96); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) / Rw, f = 1 - 0.2 * Math.min(1, Math.abs(y) / 0.7); p.setZ(i, p.getZ(i) * f); }
+  g.computeVertexNormals();
+  const m = new THREE.MeshPhysicalMaterial({ color: 0x5d646d, roughness: .62, metalness: 0, sheen: .4, sheenColor: new THREE.Color(0x9aa3ad) });
+  const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; mesh.receiveShadow = true; return mesh;
+}
+const led = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, "rgba(140,200,255,1)"); r.addColorStop(.3, "rgba(60,140,255,.6)"); r.addColorStop(1, "rgba(60,140,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  s.scale.setScalar(.06); scene.add(s); return s; })();
+const glow = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, "rgba(255,90,90,1)"); r.addColorStop(.25, "rgba(229,56,59,.75)"); r.addColorStop(1, "rgba(229,56,59,0)"); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false, transparent: true, blending: THREE.AdditiveBlending }));
+  s.renderOrder = 10; scene.add(s); return s; })();
+
+function resize() { const w = fig.clientWidth, h = fig.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); composer && composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(fig); resize();
+
+/* ---------- model ---------- */
+const parts = {};     // name -> {meshes, meta, off (unit outward, parent frame), centre}
+const lras = {};
+let unit = 1, holder = null;
+const MAT = {
+  shell_cover: { color: 0xf1efeb, roughness: .32, metalness: 0, clearcoat: .6, clearcoatRoughness: .25 },
+  shell_inner: { color: 0x2c3137, roughness: .78, metalness: 0 },
+  motor_pod: { color: 0xf1efeb, roughness: .35, metalness: 0, clearcoat: .5, clearcoatRoughness: .3 },
+  clip: { color: 0x30353b, roughness: .55, metalness: 0 },
+  plunger: { color: 0x30353b, roughness: .45, metalness: 0 },
+  lightpipe: { color: 0xd8f0ff, roughness: .1, metalness: 0, transparent: true, opacity: .8, emissive: 0x2a8cff, emissiveIntensity: .7 },
+  strap: { color: 0xffffff, roughness: .95, metalness: 0, envMapIntensity: .25 },
+  buckle: { color: 0x3a3f46, roughness: .35, metalness: .75 },
+  lra: { color: 0xb9bec4, roughness: .3, metalness: .8 },
+};
+/* woven strap with stitched edges: UVs from angle (u) and height (v) */
+const weave = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 64; const g = c.getContext("2d");
+  g.fillStyle = "#24282e"; g.fillRect(0, 0, 512, 64);
+  for (let x = 0; x < 512; x += 4) { g.fillStyle = x % 8 ? "#2b3037" : "#1f2328"; g.fillRect(x, 0, 2, 64); }
+  for (let y = 0; y < 64; y += 3) { g.fillStyle = "rgba(255,255,255,.035)"; g.fillRect(0, y, 512, 1); }
+  g.strokeStyle = "rgba(205,210,216,.55)"; g.lineWidth = 1.4; g.setLineDash([6, 4]);
+  for (const y of [6, 58]) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(24, 1); t.anisotropy = 8; return t; })();
+function addStrapUV(geo) {
+  const p = geo.attributes.position, uv = new Float32Array(p.count * 2); geo.computeBoundingBox();
+  const bb = geo.boundingBox, zmin = bb.min.z, zr = (bb.max.z - bb.min.z) || 1;
+  for (let i = 0; i < p.count; i++) { uv[2 * i] = (Math.atan2(p.getY(i), p.getX(i)) / (2 * Math.PI) + .5); uv[2 * i + 1] = (p.getZ(i) - zmin) / zr; }
+  geo.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+}
+const bin = Uint8Array.from(atob(GLB_B64), c => c.charCodeAt(0)).buffer;
+new GLTFLoader().parse(bin, "", gltf => {
+  const root = gltf.scene;
+  const size = new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
+  if (size.z < size.y && size.z < size.x) root.rotation.x = -Math.PI / 2;
+  root.updateMatrixWorld(true);
+  const b2 = new THREE.Box3().setFromObject(root), s2 = b2.getSize(new THREE.Vector3()), c2 = b2.getCenter(new THREE.Vector3());
+  const span = Math.max(s2.x, s2.z); unit = span * 0.0625;          // ~20 mm in model units
+  holder = new THREE.Group(); holder.scale.setScalar(3.0 / span);
+  root.position.y -= c2.y; holder.add(root); wearer.add(holder); scene.updateMatrixWorld(true);
+  const Rw = META.info.R * holder.scale.x * 0.995;   // body radius at the band, in world units
+  body = makeBody(Rw); wearer.add(body);
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const name = (o.name || "").replace(/_\d+$/, "");
+    const meta = META.parts[name]; if (!meta) return;
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+    const src = o.material;
+    const m = new THREE.MeshPhysicalMaterial({ color: src.color.clone(), roughness: src.roughness, metalness: src.metalness });
+    if (meta.kind === "strap") { addStrapUV(o.geometry); m.map = weave; }
+    const spec = MAT[meta.kind];
+    if (spec) { for (const [k, v] of Object.entries(spec)) { if (k === "color" || k === "emissive") m[k].setHex(v); else m[k] = v; } }
+    else { m.roughness = meta.kind === "battery" ? .35 : .5; m.metalness = meta.kind === "battery" ? .45 : .15; }
+    o.material = m; o.castShadow = true; o.receiveShadow = true;
+    o.userData = { part: name, home: o.position.clone(), base: m.color.clone(), baseOpacity: m.opacity, baseEmissive: m.emissive.clone(), baseEI: m.emissiveIntensity };
+    (parts[name] = parts[name] || { meshes: [], meta }).meshes.push(o);
+  });
+  for (const [name, P] of Object.entries(parts)) {
+    const bb = new THREE.Box3(); P.meshes.forEach(o => bb.expandByObject(o));
+    const hc = holder.worldToLocal(bb.getCenter(new THREE.Vector3()));
+    const dir = new THREE.Vector3(hc.x, 0, hc.z).normalize();
+    P.hc = hc;
+    for (const o of P.meshes) {
+      const a = o.parent.worldToLocal(holder.localToWorld(hc.clone()));
+      const b = o.parent.worldToLocal(holder.localToWorld(hc.clone().addScaledVector(dir, unit)));
+      const up = o.parent.worldToLocal(holder.localToWorld(hc.clone().add(new THREE.Vector3(0, unit, 0))));
+      o.userData.off = b.sub(a); o.userData.up = up.sub(a.clone().add(new THREE.Vector3())).sub(new THREE.Vector3()).clone();
+      o.userData.up = o.parent.worldToLocal(holder.localToWorld(hc.clone().add(new THREE.Vector3(0, unit, 0)))).sub(o.parent.worldToLocal(holder.localToWorld(hc.clone())));
+    }
+    const m = name.match(/^lra(\d|_back)$/); if (m) lras[m[1] === "_back" ? 4 : +m[1]] = P.meshes;
+    P.amt = 0; P.rem = 0;
+  }
+  applyLook(); update(); status.textContent = ""; $("tag").hidden = false;
+}, err => { status.textContent = "Model failed to load"; console.log(err); });
+
+/* ---------- looks per mode ---------- */
+function glassOn() { return seeThrough === "auto" ? !["overview", "motors", "apart"].includes(mode) : seeThrough; }
+function applyLook() {
+  const match = MODES[mode].match;
+  for (const [name, P] of Object.entries(parts)) {
+    const focus = !match || match(name) || match(P.meta.kind);
+    const glass = /shell_cover/.test(name) && glassOn();
+    for (const o of P.meshes) { const m = o.material;
+      m.transparent = true;
+      m.opacity = !focus ? .12 : glass ? .22 : o.userData.baseOpacity;
+      m.depthWrite = m.opacity > .5; o.castShadow = m.opacity > .5; }
+  }
+}
+function setMode(k) {
+  mode = k; explodeGoal = k === "explode" ? 1 : 0;
+  if (k !== "apart") setStep(0, true);
+  try { if (location.hash.slice(1) !== k) history.replaceState(null, "", "#" + k); } catch (e) {}
+  document.querySelectorAll(".pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+  $("steps").classList.toggle("on", k === "apart");
+  const M = MODES[k], info = $("info"); info.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = M.t; const d = document.createElement("p"); d.textContent = M.d;
+  const dl = document.createElement("dl"); dl.className = "kv";
+  for (const [a, b] of M.kv) { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = a; dd.textContent = b; dl.append(dt, dd); }
+  info.append(h, d, dl);
+  const close = !["overview", "motors"].includes(k);
+  camGoal = close ? { follow: true } : { pos: new THREE.Vector3(4.4, 2.6, 4.9), tgt: new THREE.Vector3(0, 0.15, 0) };
+  spin = !close && spinWanted; applyLook();
+}
+let camGoal = null;
+$("shellBtn").onclick = e => { seeThrough = seeThrough === "auto" ? true : seeThrough === true ? false : "auto";
+  e.currentTarget.textContent = "Shell: " + (seeThrough === "auto" ? "auto" : seeThrough ? "see-through" : "solid"); applyLook(); };
+$("spinBtn").onclick = e => { spinWanted = !spinWanted; spin = spinWanted && ["overview", "motors"].includes(mode); e.currentTarget.textContent = "Turntable: " + (spinWanted ? "on" : "off"); };
+$("resetBtn").onclick = () => setMode(mode);
+$("bodyBtn").onclick = e => { bodyOn = !bodyOn; e.currentTarget.textContent = "On body: " + (bodyOn ? "on" : "off"); };
+
+/* ---------- teardown steps ---------- */
+function setStep(n, silent) {
+  step = Math.max(0, Math.min(META.steps.length, n));
+  $("stepSlider").value = step; $("stepNo").textContent = step; $("stepOf").textContent = `${step} / ${META.steps.length}`;
+  $("stepText").textContent = step === 0 ? "Fully assembled. Press Take apart to remove the first part." : META.steps[step - 1].text;
+  $("backBtn").disabled = step === 0; $("nextBtn").disabled = step === META.steps.length;
+  if (!silent && step >= 11) camGoal = { pos: new THREE.Vector3(4.4, 2.6, 4.9), tgt: new THREE.Vector3(0, 0.15, 0) };
+  else if (!silent && mode === "apart") camGoal = { follow: true };
+}
+$("nextBtn").onclick = () => setStep(step + 1);
+$("backBtn").onclick = () => setStep(step - 1);
+$("stepSlider").oninput = e => setStep(+e.target.value);
+
+/* ---------- hover cards + double-click focus ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hovered = null, lastMove = null;
+function pick(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const meshes = Object.values(parts).flatMap(P => P.meshes).filter(o => o.material.opacity > .3);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  return hit ? hit.object.userData.part : null;
+}
+function showTip(name, e) {
+  if (hovered && hovered !== name) for (const o of parts[hovered].meshes) { o.material.emissive.copy(o.userData.baseEmissive); o.material.emissiveIntensity = o.userData.baseEI; }
+  hovered = name;
+  if (!name) { tip.hidden = true; return; }
+  for (const o of parts[name].meshes) { o.material.emissive.setHex(0x3a6aa0); o.material.emissiveIntensity = .35; }
+  const m = parts[name].meta;
+  tip.innerHTML = ""; const b = document.createElement("b"); b.textContent = m.title;
+  const d = document.createElement("p"); d.className = "d"; d.textContent = m.does;
+  const dl = document.createElement("dl");
+  for (const [k, v] of [["Part no.", m.partno], ["Size", m.size], ["Source", m.source], ["Teardown step", m.step ? String(m.step) : "stays"]]) {
+    if (!v) continue; const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+  tip.append(b, d, dl); tip.hidden = false;
+  const r = fig.getBoundingClientRect(); let x = e.clientX - r.left + 16, y = e.clientY - r.top + 16;
+  if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 16;
+  if (y + tip.offsetHeight > r.height - 8) y = r.height - tip.offsetHeight - 8;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+renderer.domElement.addEventListener("pointermove", e => { lastMove = e; });
+renderer.domElement.addEventListener("pointerleave", () => { lastMove = null; showTip(null); });
+renderer.domElement.addEventListener("pointerdown", e => { camGoal = null; if (e.pointerType !== "mouse") { const n = pick(e); showTip(n, e); } });
+renderer.domElement.addEventListener("dblclick", e => {
+  const n = pick(e); if (!n) return;
+  const bb = new THREE.Box3(); parts[n].meshes.forEach(o => bb.expandByObject(o));
+  const c = bb.getCenter(new THREE.Vector3()), dir = camera.position.clone().sub(controls.target).normalize();
+  camGoal = { pos: c.clone().addScaledVector(dir, .9), tgt: c, once: true }; spin = false;
+});
+
+/* ---------- simulator ---------- */
+const dial = $("dial"); let motorNow = 1;
+function drawDial() {
+  let s = `<circle r="96" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="1.5"/>`;
+  for (let i = 0; i < 8; i++) { const a = (i * 45 + heading) * Math.PI / 180, on = i === motorNow;
+    s += `<circle cx="${(Math.sin(a) * 78).toFixed(1)}" cy="${(-Math.cos(a) * 78).toFixed(1)}" r="${on ? 9 : 6}" fill="${on ? "#e5383b" : "currentColor"}" fill-opacity="${on ? 1 : .35}"/>`; }
+  const t = target * Math.PI / 180, hh = heading * Math.PI / 180, P = (a, r) => `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
+  s += `<line x1="0" y1="0" x2="${(Math.sin(t) * 96).toFixed(1)}" y2="${(-Math.cos(t) * 96).toFixed(1)}" stroke="#e5383b" stroke-width="3" stroke-linecap="round"/><circle cx="${(Math.sin(t) * 96).toFixed(1)}" cy="${(-Math.cos(t) * 96).toFixed(1)}" r="9" fill="#e5383b"/>`;
+  s += `<path d="M ${P(hh, 30)} L ${P(hh + 2.5, 14)} L ${P(hh - 2.5, 14)} Z" fill="currentColor"/><text y="-100" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".6">N</text>`;
+  dial.innerHTML = s; dial.style.color = getComputedStyle(document.body).color;
+}
+function update() {
+  const rel = ((target - heading) % 360 + 360) % 360; motorNow = Math.round(rel / 45) % 8;
+  $("hVal").textContent = heading + "°"; $("rT").textContent = Math.round(target) + "°"; $("rR").textContent = Math.round(rel) + "°";
+  $("rM").textContent = String(motorNow); $("rS").textContent = SECT[motorNow]; $("tag").textContent = `Motor ${motorNow} buzzing · ${SECT[motorNow]}`;
+  dial.setAttribute("aria-valuenow", Math.round(target)); drawDial();
+}
+function dialAt(e) { const r = dial.getBoundingClientRect(); const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; target = (Math.atan2(x, -y) * 180 / Math.PI + 360) % 360; update(); }
+let dragging = false;
+dial.addEventListener("pointerdown", e => { dragging = true; dial.setPointerCapture(e.pointerId); dialAt(e); });
+dial.addEventListener("pointermove", e => { if (dragging) dialAt(e); });
+dial.addEventListener("pointerup", () => dragging = false);
+dial.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { target = (target + 5) % 360; update(); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "ArrowDown") { target = (target + 355) % 360; update(); e.preventDefault(); } });
+$("heading").addEventListener("input", e => { heading = +e.target.value; update(); });
+
+/* ---------- loop ---------- */
+const reduce = reduceMotion;
+let last = performance.now(), spinAngle = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (spin && !reduce) spinAngle += dt * 0.25;
+  world.rotation.y = spinAngle; wearer.rotation.y = -heading * Math.PI / 180; arrowArm.rotation.y = -target * Math.PI / 180;
+  explodeT += (explodeGoal - explodeT) * Math.min(1, dt * 4);
+  if (holder && !introStart) introStart = now;
+  introT = !holder ? 0 : reduceMotion ? 1 : Math.min(1, (now - introStart) / 2600);
+  const ease = 1 - Math.pow(1 - introT, 3), intro = 1 - ease;
+  const showBody = bodyOn && mode !== "apart" && mode !== "explode" && body;
+  if (body) { body.visible = showBody || body.material.opacity > .02; body.material.transparent = true;
+    body.material.opacity += ((showBody ? 1 : 0) - body.material.opacity) * Math.min(1, dt * 5); body.material.depthWrite = body.material.opacity > .9; }
+  floorY += ((showBody ? FLOOR - 1.45 : FLOOR) - floorY) * Math.min(1, dt * 4);
+  ground.position.y = floorY; rose.position.y = floorY + 0.002;
+  for (const P of Object.values(parts)) {
+    const goal = mode === "apart" && P.meta.step && P.meta.step <= step ? 1 : 0;
+    P.rem += (goal - P.rem) * Math.min(1, dt * 3.5);
+    const cur = mode === "apart" && P.meta.step === step;
+    const out = P.meta.layer * explodeT + P.rem * (2.4 + P.meta.layer * .6) + intro * (1.5 + P.meta.layer * 1.6), up = P.rem * 1.3 + intro * 2.2;
+    for (const o of P.meshes) {
+      o.position.copy(o.userData.home).addScaledVector(o.userData.off, out).addScaledVector(o.userData.up, up);
+      if (mode === "apart" && P.rem > .02 && !cur) { o.material.opacity = Math.max(.15, 1 - P.rem * .85); o.material.depthWrite = false; o.castShadow = false; }
+      else if (mode === "apart" && P.rem <= .02) { o.material.opacity = /shell_cover/.test(P.meta.kind) && glassOn() ? .22 : o.userData.baseOpacity; o.material.depthWrite = o.material.opacity > .5; o.castShadow = true; }
+      else if (cur) { o.material.opacity = o.userData.baseOpacity; o.material.depthWrite = true; }
+    }
+  }
+  if (hovered === null && lastMove) { const n = pick(lastMove); if (n) showTip(n, lastMove); }
+  else if (lastMove) { const n = pick(lastMove); showTip(n, lastMove); }
+  const pulse = (now % 1000) < 180, act = lras[motorNow];
+  for (const [i, list] of Object.entries(lras)) for (const o of list) { const on = +i === motorNow;
+    if (o.userData.part === hovered) continue;
+    o.material.color.setHex(on ? 0xe5383b : 0xb9bec4); o.material.emissive.setHex(on && (pulse || reduce) ? 0xff2a2a : 0x000000); o.material.emissiveIntensity = on ? 2.2 : 0; }
+  if (act) { const bb = new THREE.Box3(); act.forEach(o => bb.expandByObject(o)); glow.position.copy(bb.getCenter(new THREE.Vector3()));
+    glow.scale.setScalar(reduce ? .35 : pulse ? .5 : .3); glow.material.opacity = pulse || reduce ? 1 : .55; glow.visible = mode !== "apart"; }
+  if (parts.lightpipe) { const bb = new THREE.Box3(); parts.lightpipe.meshes.forEach(o => bb.expandByObject(o)); led.position.copy(bb.getCenter(new THREE.Vector3()));
+    led.material.opacity = (glassOn() || mode === "apart" && step >= 1) ? 0 : .6 + .4 * Math.sin(now / 700); }
+  if (camGoal && camGoal.follow && parts.shell_inner) {
+    const sb = new THREE.Box3(); parts.shell_inner.meshes.forEach(o => sb.expandByObject(o));
+    const c = sb.getCenter(new THREE.Vector3()), outv = new THREE.Vector3(c.x, 0, c.z).normalize(), tan = new THREE.Vector3(outv.z, 0, -outv.x);
+    if (mode === "explode" || mode === "apart") { camGoal.tgt = c.clone().addScaledVector(outv, .45); camGoal.pos = c.clone().addScaledVector(outv, 2.2).addScaledVector(tan, 2.4).add(new THREE.Vector3(0, 1.4, 0)); }
+    else { camGoal.tgt = c.clone(); camGoal.pos = c.clone().addScaledVector(outv, 1.9).addScaledVector(tan, .9).add(new THREE.Vector3(0, .75, 0)); }
+  }
+  if (camGoal && camGoal.pos) {
+    const fit = camGoal.once ? 1 : Math.max(1, 1.6 / camera.aspect);
+    const want = camGoal.tgt.clone().add(camGoal.pos.clone().sub(camGoal.tgt).multiplyScalar(fit));
+    camera.position.lerp(want, Math.min(1, dt * 3)); controls.target.lerp(camGoal.tgt, Math.min(1, dt * 3));
+    if (camera.position.distanceTo(want) < .01 && !camGoal.follow) camGoal = null;
+  }
+  if (!isFinite(camera.position.x) || !isFinite(controls.target.x)) { camera.position.set(4.4, 2.6, 4.9); controls.target.set(0, 0, 0); }
+  controls.update();
+  if (composer) composer.render(); else renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- how it works: app concept screens ---------- */
+const SCREENS = [
+  `<h3>Where to?</h3><p style="margin:0;color:#5b6672">Hold the button and ask.</p><div class="bubble">A quiet café with a view</div><div class="mic">Hold</div><p class="sample">Concept mockup · sample content</p>`,
+  `<h3>3 places nearby</h3><div class="opt pick"><b>Harbour Roasters · 6 min</b><span>Choose if you want the sea view.</span></div><div class="opt"><b>Old Town Books & Coffee · 9 min</b><span>Choose if you want it quiet.</span></div><div class="opt"><b>Hilltop Kiosk · 14 min</b><span>Choose if the walk is the point.</span></div><p class="sample">Concept mockup · sample places · real ones come from a maps database</p>`,
+  `<div class="navcard"><span style="color:#8b97a4;font-size:12px">Harbour Roasters · 4 min left</span><div class="big">Turn right</div><span style="color:#b9c3cd">in 40 m · phone can stay in your pocket</span></div>
+   <svg class="mini" width="150" height="150" viewBox="-75 -75 150 150"><circle r="54" fill="none" stroke="#c9cfd6" stroke-width="10"/>${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; return `<circle cx="${(Math.sin(a) * 54).toFixed(1)}" cy="${(-Math.cos(a) * 54).toFixed(1)}" r="${i === 2 ? 9 : 6}" fill="${i === 2 ? "#e5383b" : "#121820"}"/>`; }).join("")}<text y="5" text-anchor="middle" font-size="12" fill="#5b6672">you</text></svg>
+   <p style="margin:0;text-align:center;font-weight:600">Band: motor 2 buzzing, right side</p><p class="sample">Concept mockup · sample route</p>`,
+];
+let hs = 0, hsAuto = !reduceMotion;
+function showScreen(i) { hs = i; $("sbody").innerHTML = SCREENS[i]; document.querySelectorAll(".hstep").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === i)); }
+$("hsteps").addEventListener("click", e => { const b = e.target.closest(".hstep"); if (b) { hsAuto = false; showScreen(+b.dataset.s); } });
+setInterval(() => { if (hsAuto && !document.hidden) showScreen((hs + 1) % 3); }, 4200);
+showScreen(0);
+
+/* ---------- specs (every number from the model or a datasheet) ---------- */
+const SPECS = [
+  ["Form", "Waist band, 8 motor positions 45° apart"],
+  ["Fits (modelled)", "70–120 cm waist; max 4.8 mm gap at the main pod"],
+  ["Main pod", `134 × 47 × ${META.info.pod_thick.toFixed(1)} mm (1200 mAh)`],
+  ["Motor pods", "18.9 × 15 × 9.45 mm · 7 on the strap + 1 inside the main pod"],
+  ["Motors", "Vybronics VG1040003D coin LRA, Ø10 × 4.05 mm"],
+  ["Brain", "ESP32-S3 (Adafruit Feather 5477), Bluetooth LE to the phone"],
+  ["Heading", "BNO085 9-DoF sensor (Adafruit 4754)"],
+  ["Motor drivers", "8 × TI DRV2605L behind a TCA9548A I2C mux"],
+  ["Battery", "1200 mAh LiPo, protected (2000 mAh option)"],
+  ["Charging and controls", "USB-C · status light · one button · no screen"],
+  ["Electronics cost, known parts", "$161–$180 (prices seen Nov 2026)"],
+  ["Battery life · weight · price", "Not measured yet"],
+];
+$("specs").innerHTML = SPECS.map(() => "<tr><th></th><td></td></tr>").join("");
+[...$("specs").rows].forEach((r, i) => { r.cells[0].textContent = SPECS[i][0]; r.cells[1].textContent = SPECS[i][1]; });
+
+const fromHash = () => { const h = location.hash.slice(1); setMode(MODES[h] ? h : "overview"); };
+addEventListener("hashchange", fromHash);
+fromHash(); setStep(0, true); update(); requestAnimationFrame(frame);
+window.__halo = { setStep, setMode, parts, showTip };
+</script>
+</body>
+</html>
