@@ -19,11 +19,11 @@ Prices are as seen on the date given, not re-checked today. Verify before any pu
 | H4 | Button plunger, Ø3.0 mm | design | 1 | TBD | DESIGN | over the Feather onboard button (BOOT, to verify) |
 | H5 | Motor pod | design | 7 | TBD | DESIGN | 18.9 x 15 x 9.45 mm |
 | H6 | Strap clip | design | 7 | TBD | DESIGN | 5 mm wide |
+| H7 | Strap, 38 x 2 mm | design | 1 | TBD | DESIGN, unsourced | two sewn end loops for the pins; sewn wire channel |
+| H8 | Buckle | design | 1 | TBD | DESIGN | between motor 0 and motor 1 |
 | H9 | Mid-deck, 1.0 mm, with 4 heat-stake posts | design | 1 | TBD | DESIGN | carries the Feather + outer drivers; posts through the Feather's mounting holes |
 | H10 | Heat-stake posts in the tray floor | design | 4 | TBD | DESIGN | through the BNO085 mounting holes; moulded into the tray |
 | H11 | Strap pin (spring bar), Ø1.8 x 42 mm | TBD | 2 | TBD | TBD | watch-style; strap ends sewn into loops round them |
 | H12 | Silicone grip pad, 0.45 mm | design | 7 | TBD | DESIGN | inside each strap clip; holds the motor pod in place |
-| H7 | Strap, 38 x 2 mm | design | 1 | TBD | DESIGN, unsourced | two sewn end loops for the pins; sewn wire channel |
-| H8 | Buckle | design | 1 | TBD | DESIGN | between motor 0 and motor 1 |
 
 **Electronics with known prices: $160.94–$179.50** (LRA price conflict gives the range). Not included: cables, motor wire, housings, strap, buckle, shipping, tax. Total cost: TBD.

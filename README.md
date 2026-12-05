@@ -1,13 +1,19 @@
 # Halo Compass
 
+[![checks](https://github.com/Vile-0-zaurus/halo-compass/actions/workflows/checks.yml/badge.svg)](https://github.com/Vile-0-zaurus/halo-compass/actions/workflows/checks.yml)
+
 **A waist band that guides you by touch.** Eight small motors circle your waist; the one that buzzes points the way, so your phone stays in your pocket.
 
-### [▶ Open the live 3D demo](https://vile-0-zaurus.github.io/halo-compass/)
-Runs in any modern browser. Nothing to install.
+### [▶ Open the live 3D demo](https://vile-0-zaurus.github.io/halo-compass/) · runs in the browser, nothing to install
 
-![Halo Compass worn on a display torso](images/hero.png)
+[![Halo Compass assembling, coming apart and back together](images/halo.gif)](https://vile-0-zaurus.github.io/halo-compass/)
 
-> Concept design, not prototype-validated. Everything here is a design study: CAD, blueprints, parts list and an interactive demo. No hardware has been built.
+**What I did**
+- **Engineered it in code.** A parametric CAD model in Python: 58 parts, every component size from a datasheet or the maker's board files, and automated fit checks at 3 waist sizes × 2 batteries that run on every push.
+- **Documented it like a product.** 4 dimensioned blueprint sheets and a 20-line parts list with sourced, dated prices, all generated from the same model so they always agree.
+- **Built it by directing AI agents.** Design and code, research, and local build/checks were split across agents and run through gates, checks and reviews ([how](docs/PROCESS.md)).
+
+> Concept design, not prototype-validated. No hardware has been built; everything here is a design study.
 
 ## In the demo
 | | |
@@ -22,6 +28,7 @@ Also: an exploded view, the band on a body or on its own, a simulator where you 
 - **Engineering with no invented numbers.** A parametric CAD model in Python ([build123d](https://github.com/gumyr/build123d)). Every component size comes from an official datasheet, product page or the maker's board files.
 - **Automated checks.** [`model/check.py`](model/check.py) rebuilds the model at 70, 90 and 120 cm waists with both batteries and fails on any overlap, any part cutting the strap, or a missing source.
 - **Documentation.** Four dimensioned blueprint sheets and a parts list, all generated from the same model, so they always agree.
+- **Firmware core, tested.** [`firmware/halo_direction.h`](firmware/halo_direction.h) turns a route bearing and the wearer's heading into the motor to fire, with hysteresis so two motors don't flicker at a sector edge. 34 unit tests run on a PC in CI; it has not run on hardware.
 - **Web 3D.** The demo page uses three.js with the real CAD geometry and Adafruit's own board models.
 - **Directing AI agents.** Built by one person directing several AI agents (design and code, research, local build and checks) through gates, checks and reviews. See [docs/PROCESS.md](docs/PROCESS.md).
 
@@ -68,6 +75,7 @@ python model/sheet02.py out    # sheet 02
 python model/step3.py out      # parts list, sheets 03 and 04
 python model/render.py out     # still renders
 python model/export.py out     # STEP files
+g++ -std=c++17 -Wall -Wextra -Werror firmware/test_direction.cpp -o test_direction && ./test_direction
 ```
 To rebuild the demo model with the real board geometry, fetch only the three Adafruit models (about 19 MB):
 ```bash
@@ -80,6 +88,7 @@ python demo/build_demo.py      # writes index.html
 ## Repository layout
 ```
 index.html      the demo page (also served by GitHub Pages)
+firmware/       halo_direction.h (direction -> motor) + unit tests
 model/          halo.py (CAD model), check.py, looks.py, blueprint.py, sheet02.py, step3.py, render.py, export.py
 cad/            STEP files, the demo model (GLB) and parts data
 drawings/       blueprint sheets 01–04 (PDF + PNG)
