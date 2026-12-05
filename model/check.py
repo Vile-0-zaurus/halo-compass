@@ -16,13 +16,15 @@ for waist in (700, 900, 1200):
     for bat in ("1200", "2000"):
         parts, info = build(waist, bat)
         solids = [p for p in parts if p.kind != "strap"]
-        inside = [p for p in solids if p.kind not in ("shell_inner", "shell_cover", "motor_pod", "clip", "buckle")]
+        inside = [p for p in solids if p.kind not in ("shell_inner", "shell_cover", "motor_pod", "clip", "buckle", "grip", "pin", "deck", "stake")]
         shell = next(p for p in parts if p.kind == "shell_cover")
         strap = next(p for p in parts if p.kind == "strap")
         bad = []
         # 1. no two solids overlap (components, shells, motor pods)
         # light pipe / plunger stand on the Feather's LED / button: they sit inside its envelope box by design
         allowed = {frozenset(("lightpipe", "feather")), frozenset(("plunger", "feather"))}
+        # heat-stake posts pass through the board's holes, inside its envelope box, by design
+        allowed |= {frozenset((f"stake_fe{i}", "feather")) for i in range(4)} | {frozenset((f"stake_bno{i}", "bno085")) for i in range(4)}
         for a, b in itertools.combinations(solids, 2):
             if frozenset((a.name, b.name)) in allowed:
                 continue

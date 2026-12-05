@@ -13,12 +13,122 @@
   "shell_inner": {
    "kind": "shell_inner",
    "title": "Main pod tray",
-   "does": "Body-side half of the main pod. Holds the back motor against the body and all boards on two layers.",
+   "does": "Body-side half of the main pod. Holds the back motor against the body. A lug at each end takes a strap pin, like a watch band.",
    "partno": "design",
    "size": "curved to a 90 cm waist",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 10
+   "step": 11
+  },
+  "deck": {
+   "kind": "deck",
+   "title": "Mid-deck",
+   "does": "Plate between the two board layers. The Feather sits on it and is heat-staked to it; the outer drivers sit on it too.",
+   "partno": "design",
+   "size": "1.0 mm",
+   "source": "DESIGN",
+   "layer": 1.6,
+   "step": 6
+  },
+  "stake_fe0": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.6,
+   "step": 6
+  },
+  "stake_fe1": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.6,
+   "step": 6
+  },
+  "stake_fe2": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.6,
+   "step": 6
+  },
+  "stake_fe3": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.6,
+   "step": 6
+  },
+  "stake_bno0": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.0,
+   "step": 8
+  },
+  "stake_bno1": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.0,
+   "step": 8
+  },
+  "stake_bno2": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.0,
+   "step": 8
+  },
+  "stake_bno3": {
+   "kind": "stake",
+   "title": "Heat-stake post",
+   "does": "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.",
+   "partno": "design",
+   "size": "\u00d82.35 / \u00d82.05 mm, head \u00d83.6 mm",
+   "source": "DESIGN; hole positions from Adafruit board files",
+   "layer": 1.0,
+   "step": 8
+  },
+  "pin0": {
+   "kind": "pin",
+   "title": "Strap pin",
+   "does": "Steel pin through the lug. The strap end is sewn into a loop round it, so the pod can't hang or slide.",
+   "partno": "design",
+   "size": "\u00d81.8 \u00d7 42 mm",
+   "source": "DESIGN (watch-style spring bar)",
+   "layer": 0.0,
+   "step": 11
+  },
+  "pin1": {
+   "kind": "pin",
+   "title": "Strap pin",
+   "does": "Steel pin through the lug. The strap end is sewn into a loop round it, so the pod can't hang or slide.",
+   "partno": "design",
+   "size": "\u00d81.8 \u00d7 42 mm",
+   "source": "DESIGN (watch-style spring bar)",
+   "layer": 0.0,
+   "step": 11
   },
   "shell_cover": {
    "kind": "shell_cover",
@@ -27,7 +137,7 @@
    "partno": "design",
    "size": "printed or moulded plastic",
    "source": "DESIGN",
-   "layer": 3.2,
+   "layer": 3.4,
    "step": 1
   },
   "lightpipe": {
@@ -37,7 +147,7 @@
    "partno": "design",
    "size": "\u00d82.4 mm",
    "source": "DESIGN",
-   "layer": 2.6,
+   "layer": 2.8,
    "step": 2
   },
   "plunger": {
@@ -47,7 +157,7 @@
    "partno": "design",
    "size": "\u00d83.0 mm, 0.8 mm proud",
    "source": "DESIGN",
-   "layer": 2.6,
+   "layer": 2.8,
    "step": 2
   },
   "lra_back": {
@@ -58,7 +168,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.4,
-   "step": 9
+   "step": 10
   },
   "battery": {
    "kind": "battery",
@@ -68,7 +178,7 @@
    "size": "62.3 \u00d7 35.3 \u00d7 5.3 mm (datasheet max)",
    "source": "adafruit.com/product/258",
    "layer": 1.0,
-   "step": 8
+   "step": 9
   },
   "drv0": {
    "kind": "drv",
@@ -78,7 +188,7 @@
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
    "layer": 1.0,
-   "step": 6
+   "step": 7
   },
   "drv1": {
    "kind": "drv",
@@ -88,7 +198,7 @@
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
    "layer": 1.0,
-   "step": 6
+   "step": 7
   },
   "bno085": {
    "kind": "bno",
@@ -98,7 +208,7 @@
    "size": "25.6 \u00d7 22.7 \u00d7 4.6 mm",
    "source": "adafruit.com/product/4754",
    "layer": 1.0,
-   "step": 7
+   "step": 8
   },
   "drv2": {
    "kind": "drv",
@@ -108,7 +218,7 @@
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
    "layer": 1.0,
-   "step": 6
+   "step": 7
   },
   "feather": {
    "kind": "feather",
@@ -117,7 +227,7 @@
    "partno": "Adafruit 5477",
    "size": "52.3 \u00d7 22.7 \u00d7 7.2 mm",
    "source": "adafruit.com/product/5477",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 3
   },
   "mux": {
@@ -127,7 +237,7 @@
    "partno": "Adafruit 2717",
    "size": "30.6 \u00d7 17.6 \u00d7 2.7 mm",
    "source": "adafruit.com/product/2717",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 4
   },
   "drv3": {
@@ -137,7 +247,7 @@
    "partno": "Adafruit 2305",
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 5
   },
   "drv4": {
@@ -147,7 +257,7 @@
    "partno": "Adafruit 2305",
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 5
   },
   "drv5": {
@@ -157,7 +267,7 @@
    "partno": "Adafruit 2305",
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 5
   },
   "drv6": {
@@ -167,7 +277,7 @@
    "partno": "Adafruit 2305",
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 5
   },
   "drv7": {
@@ -177,7 +287,7 @@
    "partno": "Adafruit 2305",
    "size": "25.8 \u00d7 17.8 \u00d7 4.6 mm",
    "source": "adafruit.com/product/2305",
-   "layer": 2.0,
+   "layer": 2.2,
    "step": 5
   },
   "motor_pod0": {
@@ -188,17 +298,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip0": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip0": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra0": {
    "kind": "lra",
@@ -208,7 +328,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod1": {
    "kind": "motor_pod",
@@ -218,17 +338,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip1": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip1": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra1": {
    "kind": "lra",
@@ -238,7 +368,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod2": {
    "kind": "motor_pod",
@@ -248,17 +378,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip2": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip2": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra2": {
    "kind": "lra",
@@ -268,7 +408,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod3": {
    "kind": "motor_pod",
@@ -278,17 +418,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip3": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip3": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra3": {
    "kind": "lra",
@@ -298,7 +448,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod5": {
    "kind": "motor_pod",
@@ -308,17 +458,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip5": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip5": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra5": {
    "kind": "lra",
@@ -328,7 +488,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod6": {
    "kind": "motor_pod",
@@ -338,17 +498,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip6": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip6": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra6": {
    "kind": "lra",
@@ -358,7 +528,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "motor_pod7": {
    "kind": "motor_pod",
@@ -368,17 +538,27 @@
    "size": "18.9 \u00d7 15 \u00d7 9.45 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
   },
   "clip7": {
    "kind": "clip",
    "title": "Strap clip",
-   "does": "Lets a motor pod slide along the strap to fit any waist.",
+   "does": "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.",
    "partno": "design",
-   "size": "6 mm wide",
+   "size": "5 mm wide",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 11
+   "step": 12
+  },
+  "grip7": {
+   "kind": "grip",
+   "title": "Grip pad",
+   "does": "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.",
+   "partno": "design",
+   "size": "0.45 mm",
+   "source": "DESIGN",
+   "layer": 0.0,
+   "step": 12
   },
   "lra7": {
    "kind": "lra",
@@ -388,7 +568,7 @@
    "size": "\u00d810 \u00d7 4.05 mm",
    "source": "Vybronics datasheet",
    "layer": 0.8,
-   "step": 11
+   "step": 12
   },
   "buckle": {
    "kind": "buckle",
@@ -398,7 +578,7 @@
    "size": "30 \u00d7 44 \u00d7 4 mm",
    "source": "DESIGN",
    "layer": 0.0,
-   "step": 12
+   "step": 13
   }
  },
  "steps": [
@@ -419,7 +599,7 @@
   },
   {
    "n": 3,
-   "text": "Remove the Feather ESP32-S3, the brain",
+   "text": "Cut the 4 heat-stake heads; lift out the Feather ESP32-S3, the brain",
    "parts": [
     "feather"
    ]
@@ -444,6 +624,17 @@
   },
   {
    "n": 6,
+   "text": "Lift out the mid-deck with its 4 posts",
+   "parts": [
+    "deck",
+    "stake_fe0",
+    "stake_fe1",
+    "stake_fe2",
+    "stake_fe3"
+   ]
+  },
+  {
+   "n": 7,
    "text": "Remove the 3 inner motor drivers",
    "parts": [
     "drv0",
@@ -452,62 +643,75 @@
    ]
   },
   {
-   "n": 7,
-   "text": "Remove the compass (IMU)",
+   "n": 8,
+   "text": "Cut the 4 heat-stake heads; lift out the compass (IMU)",
    "parts": [
-    "bno085"
+    "bno085",
+    "stake_bno0",
+    "stake_bno1",
+    "stake_bno2",
+    "stake_bno3"
    ]
   },
   {
-   "n": 8,
+   "n": 9,
    "text": "Remove the battery",
    "parts": [
     "battery"
    ]
   },
   {
-   "n": 9,
+   "n": 10,
    "text": "Remove the back vibration motor",
    "parts": [
     "lra_back"
    ]
   },
   {
-   "n": 10,
-   "text": "Slide the main pod tray off the strap",
+   "n": 11,
+   "text": "Push out the 2 strap pins; the tray comes off the strap",
    "parts": [
+    "pin0",
+    "pin1",
     "shell_inner"
    ]
   },
   {
-   "n": 11,
-   "text": "Slide off the 7 motor pods (pod, motor, clip)",
+   "n": 12,
+   "text": "Slide off the 7 motor pods (pod, motor, clip, grip pad)",
    "parts": [
     "motor_pod0",
     "lra0",
     "clip0",
+    "grip0",
     "motor_pod1",
     "lra1",
     "clip1",
+    "grip1",
     "motor_pod2",
     "lra2",
     "clip2",
+    "grip2",
     "motor_pod3",
     "lra3",
     "clip3",
+    "grip3",
     "motor_pod5",
     "lra5",
     "clip5",
+    "grip5",
     "motor_pod6",
     "lra6",
     "clip6",
+    "grip6",
     "motor_pod7",
     "lra7",
-    "clip7"
+    "clip7",
+    "grip7"
    ]
   },
   {
-   "n": 12,
+   "n": 13,
    "text": "Remove the buckle; the strap is left",
    "parts": [
     "buckle"
@@ -520,14 +724,14 @@
   "rho": 145.24,
   "a0": -0.43,
   "a1": 0.49,
-  "r_out": 169.11,
+  "r_out": 170.09,
   "yc": 0.0,
   "pod_len_arc": 134.01,
-  "pod_thick": 23.87,
+  "pod_thick": 24.85,
   "pod_height": 47.0,
   "pod_gap_max": 0.0,
   "pod_half_angle_deg": 28.32,
   "layer_a": 9.53,
-  "layer_b": 10.34
+  "layer_b": 10.33
  }
 }

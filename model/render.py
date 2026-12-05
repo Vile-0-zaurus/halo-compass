@@ -110,7 +110,7 @@ if __name__ == "__main__":
     dims = f"main pod {info['pod_len_arc']:.0f} × {info['pod_height']:.0f} × {info['pod_thick']:.1f} mm"
     render(parts, f"{out}/halo_belt_w90.png", f"Halo Compass, waist 90 cm, 1200 mAh: {dims}",
            note, elev=24, azim=-62, zoom=1.25, max_edge=12.0)
-    pod = [p for p in parts if p.kind not in ("strap", "motor_pod", "clip", "buckle") and not
+    pod = [p for p in parts if p.kind not in ("strap", "motor_pod", "clip", "buckle", "grip") and not
            (p.kind == "lra" and p.name != "lra_back")]
     lo = np.array([-72, -172, -26]); hi = np.array([72, -128, 26])
     render(pod, f"{out}/halo_main_pod_w90.png", f"Main pod (centre back): {dims}",
@@ -118,7 +118,8 @@ if __name__ == "__main__":
            elev=28, azim=-112, focus=(lo, hi), zoom=1.0,
            legend_kinds=["lra", "drv", "feather", "bno", "mux", "battery", "shell"])
     ex = explode(pod, {"shell_cover": (70, 0), "lightpipe": (55, 0), "plunger": (55, 0), "shell_inner": (0, 0), "drv": (40, 0), "bno": (40, 0),
-                       "feather": (0, 0), "mux": (0, 0), "battery": (0, 0), "lra": (-18, 0)})
+                       "feather": (0, 0), "mux": (0, 0), "battery": (0, 0), "lra": (-18, 0),
+                       "deck": (20, 0), "stake": (20, 0), "pin": (0, 0)})
     lo2 = np.array([-80, -240, -38]); hi2 = np.array([80, -110, 26])
     render(ex, f"{out}/halo_main_pod_exploded.png", "Main pod, exploded (outward from the body)",
            "Nearest the body: back motor. Layer 1: Feather + mux, battery. Layer 2: 8 drivers + IMU. Outside: shell.",

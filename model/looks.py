@@ -97,7 +97,11 @@ def export_glb(items, path, tol=0.08, ang=0.35):
 # ---------- part metadata: one source for hover cards, assembly steps and sheet 02 ----------
 KIND_INFO = {
     "shell_cover": ("Main pod cover", "Outer half of the main pod. Carries the button plunger, the light window and the engraved logo. Snaps onto the tray.", "design", "printed or moulded plastic", "DESIGN"),
-    "shell_inner": ("Main pod tray", "Body-side half of the main pod. Holds the back motor against the body and all boards on two layers.", "design", "curved to a 90 cm waist", "DESIGN"),
+    "shell_inner": ("Main pod tray", "Body-side half of the main pod. Holds the back motor against the body. A lug at each end takes a strap pin, like a watch band.", "design", "curved to a 90 cm waist", "DESIGN"),
+    "deck": ("Mid-deck", "Plate between the two board layers. The Feather sits on it and is heat-staked to it; the outer drivers sit on it too.", "design", "1.0 mm", "DESIGN"),
+    "stake": ("Heat-stake post", "Plastic post through a real board mounting hole. Its tip is melted into a head, so the board can't rattle or move.", "design", "Ø2.35 / Ø2.05 mm, head Ø3.6 mm", "DESIGN; hole positions from Adafruit board files"),
+    "pin": ("Strap pin", "Steel pin through the lug. The strap end is sewn into a loop round it, so the pod can't hang or slide.", "design", "Ø1.8 × 42 mm", "DESIGN (watch-style spring bar)"),
+    "grip": ("Grip pad", "Thin silicone pad inside the clip. Friction holds the motor pod where you set it; slide it with a firm push to refit.", "design", "0.45 mm", "DESIGN"),
     "lightpipe": ("Light pipe", "Clear rod that carries light from the Feather's own RGB LED to the cover: charging, connected, low battery.", "design", "Ø2.4 mm", "DESIGN"),
     "plunger": ("Button plunger", "Pushes the Feather's onboard button through the cover: on/off and pause. Which onboard button is BOOT is still to verify.", "design", "Ø3.0 mm, 0.8 mm proud", "DESIGN"),
     "feather": ("Feather ESP32-S3 (brain)", "Runs the firmware, talks to the phone over Bluetooth, charges the battery over USB-C and reports battery level.", "Adafruit 5477", "52.3 × 22.7 × 7.2 mm", "adafruit.com/product/5477"),
@@ -107,24 +111,26 @@ KIND_INFO = {
     "battery": ("LiPo battery", "Protected 1200 mAh cell. Charged through the Feather's USB-C port.", "Adafruit 258", "62.3 × 35.3 × 5.3 mm (datasheet max)", "adafruit.com/product/258"),
     "lra": ("Vibration motor (LRA)", "Coin linear resonant actuator. The one that buzzes shows the direction to walk.", "Vybronics VG1040003D", "Ø10 × 4.05 mm", "Vybronics datasheet"),
     "motor_pod": ("Motor pod", "Small housing that holds one motor against the body.", "design", "18.9 × 15 × 9.45 mm", "DESIGN"),
-    "clip": ("Strap clip", "Lets a motor pod slide along the strap to fit any waist.", "design", "6 mm wide", "DESIGN"),
+    "clip": ("Strap clip", "Clamps the motor pod onto the strap. Slides with a firm push to fit any waist, then stays put.", "design", "5 mm wide", "DESIGN"),
     "buckle": ("Buckle", "Closes the band. Sits between motor 0 (front) and motor 1.", "design", "30 × 44 × 4 mm", "DESIGN"),
     "strap": ("Strap", "38 mm band that carries everything around the waist.", "design", "38 × 2 mm", "DESIGN, unsourced"),
 }
-LAYER = {"shell_cover": 3.2, "lightpipe": 2.6, "plunger": 2.6, "feather": 2.0, "mux": 2.0, "drv_b": 2.0,
-         "drv_a": 1.0, "bno": 1.0, "battery": 1.0, "lra_back": 0.4, "shell_inner": 0.0}
+LAYER = {"shell_cover": 3.4, "lightpipe": 2.8, "plunger": 2.8, "feather": 2.2, "mux": 2.2, "drv_b": 2.2,
+         "deck": 1.6, "stake_fe": 1.6, "drv_a": 1.0, "bno": 1.0, "stake_bno": 1.0, "battery": 1.0,
+         "lra_back": 0.4, "shell_inner": 0.0, "pin": 0.0}
 STEPS = [
     ("Take off the cover", ["shell_cover"]),
     ("Lift out the light pipe and button plunger", ["lightpipe", "plunger"]),
-    ("Remove the Feather ESP32-S3, the brain", ["feather"]),
+    ("Cut the 4 heat-stake heads; lift out the Feather ESP32-S3, the brain", ["feather"]),
     ("Remove the I2C multiplexer", ["mux"]),
     ("Remove the 5 outer motor drivers", ["drv3", "drv4", "drv5", "drv6", "drv7"]),
+    ("Lift out the mid-deck with its 4 posts", ["deck"] + [f"stake_fe{i}" for i in range(4)]),
     ("Remove the 3 inner motor drivers", ["drv0", "drv1", "drv2"]),
-    ("Remove the compass (IMU)", ["bno085"]),
+    ("Cut the 4 heat-stake heads; lift out the compass (IMU)", ["bno085"] + [f"stake_bno{i}" for i in range(4)]),
     ("Remove the battery", ["battery"]),
     ("Remove the back vibration motor", ["lra_back"]),
-    ("Slide the main pod tray off the strap", ["shell_inner"]),
-    ("Slide off the 7 motor pods (pod, motor, clip)", [f"{k}{i}" for i in (0, 1, 2, 3, 5, 6, 7) for k in ("motor_pod", "lra", "clip")]),
+    ("Push out the 2 strap pins; the tray comes off the strap", ["pin0", "pin1", "shell_inner"]),
+    ("Slide off the 7 motor pods (pod, motor, clip, grip pad)", [f"{k}{i}" for i in (0, 1, 2, 3, 5, 6, 7) for k in ("motor_pod", "lra", "clip", "grip")]),
     ("Remove the buckle; the strap is left", ["buckle"]),
 ]
 
@@ -139,7 +145,7 @@ def part_meta(parts):
         if k == "lra" and p.name != "lra_back":
             title = f"Vibration motor {p.name[3:]} (LRA)"
         layer = LAYER.get("drv_a" if p.name in ("drv0", "drv1", "drv2") else "drv_b" if k == "drv" else
-                          "lra_back" if p.name == "lra_back" else k, 0.0)
+                          "lra_back" if p.name == "lra_back" else p.name[:-1] if k == "stake" else k, 0.0)
         if k == "lra" and p.name != "lra_back":
             layer = 0.8
         meta[p.name] = dict(kind=k, title=title, does=does, partno=partno, size=size, source=src,

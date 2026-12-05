@@ -29,8 +29,12 @@ BOM = [
     ("H3", "Light pipe, Ø2.4 mm", "design", 1, None, "DESIGN", "clear; over the Feather RGB LED"),
     ("H4", "Button plunger, Ø3.0 mm", "design", 1, None, "DESIGN", "over the Feather onboard button (BOOT, to verify)"),
     ("H5", "Motor pod", "design", 7, None, "DESIGN", "18.9 x 15 x 9.45 mm"),
-    ("H6", "Strap clip", "design", 7, None, "DESIGN", "6 mm wide"),
-    ("H7", "Strap, 38 x 2 mm", "design", 1, None, "DESIGN, unsourced", "with sewn wire channel (v4)"),
+    ("H6", "Strap clip", "design", 7, None, "DESIGN", "5 mm wide"),
+    ("H9", "Mid-deck, 1.0 mm, with 4 heat-stake posts", "design", 1, None, "DESIGN", "carries the Feather + outer drivers; posts through the Feather's mounting holes"),
+    ("H10", "Heat-stake posts in the tray floor", "design", 4, None, "DESIGN", "through the BNO085 mounting holes; moulded into the tray"),
+    ("H11", "Strap pin (spring bar), Ø1.8 x 42 mm", "TBD", 2, None, "TBD", "watch-style; strap ends sewn into loops round them"),
+    ("H12", "Silicone grip pad, 0.45 mm", "design", 7, None, "DESIGN", "inside each strap clip; holds the motor pod in place"),
+    ("H7", "Strap, 38 x 2 mm", "design", 1, None, "DESIGN, unsourced", "two sewn end loops for the pins; sewn wire channel"),
     ("H8", "Buckle", "design", 1, None, "DESIGN", "between motor 0 and motor 1"),
 ]
 

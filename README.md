@@ -12,10 +12,10 @@ Runs in any modern browser. Nothing to install.
 ## In the demo
 | | |
 |---|---|
-| ![Teardown step 3](images/teardown.png) | ![Hover card on the Feather board](images/hover.png) |
-| **Take it apart:** 12 steps, outside to inside, numbered like blueprint sheet 02. Back reassembles it. | **Point at any part:** what it is, what it does, part number, size and source. |
+| ![Teardown step 11: strap pins out, tray off](images/teardown.png) | ![Hover card on the Feather board](images/hover.png) |
+| **Take it apart:** 13 steps, from the cover to the strap pins, numbered like blueprint sheet 02. Back reassembles it. | **Point at any part:** what it is, what it does, part number, size and source. |
 
-Also: an exploded view, the band on a body or on its own, and a simulator where you set a direction and watch the right motor buzz.
+Also: an exploded view, the band on a body or on its own, a simulator where you set a direction and watch the right motor buzz, and a clickable 7-screen app concept (pair, fit check, ask, choose, walk, arrived, settings).
 
 ## What this project shows
 - **Product thinking.** A researched spec with cited studies on waist-belt haptics, prior art, scope and non-goals ([docs/SPEC.md](docs/SPEC.md)).
@@ -32,7 +32,7 @@ Also: an exploded view, the band on a body or on its own, and a simulator where 
 | [02 · Teardown](drawings/halo_sheet02_teardown.pdf) | Exploded assembly with step balloons, step table |
 | [03 · Motor ring](drawings/halo_sheet03_motor_ring.pdf) | Motor positions and wire runs at 70 / 90 / 120 cm |
 | [04 · Wiring](drawings/halo_sheet04_wiring.pdf) | Block wiring, I2C addresses, nets and open questions |
-| [Parts list](bom/bom.md) | 16 lines, prices with dates and sources, unknowns marked TBD |
+| [Parts list](bom/bom.md) | 20 lines, prices with dates and sources, unknowns marked TBD |
 
 CAD: [`cad/halo_w90_b1200.step`](cad/halo_w90_b1200.step) opens in FreeCAD or any CAD program.
 
@@ -42,6 +42,20 @@ CAD: [`cad/halo_w90_b1200.step`](cad/halo_w90_b1200.step) opens in FreeCAD or an
 3. **Walk and feel:** the band's own compass knows which way you face and buzzes the motor that points along the route.
 
 Main parts: ESP32-S3 Feather (Bluetooth to the phone, USB-C charging), BNO085 heading sensor, 8 × DRV2605L drivers behind a TCA9548A I2C mux, 8 × Vybronics coin LRA motors, 1200 mAh LiPo.
+
+## How it stays on
+- **Main pod:** a lug at each end of the tray takes a strap pin (a watch-style spring bar); the strap ends are sewn into loops round the pins. The pod can't hang loose or slide.
+- **Boards:** a 1.0 mm mid-deck between the two board layers. The Feather and the BNO085 are heat-staked through their own mounting holes (positions from Adafruit's board files).
+- **Motor pods:** a clip with a thin silicone grip pad. A firm push slides the pod to fit any waist; after that friction holds it.
+
+## Why a belt, and not a smartwatch?
+A watch signals "turn left" or "turn right" before a junction ([Apple Watch User Guide](https://support.apple.com/guide/watch/apdea7480950)). A ring of 8 motors can point in any of 8 directions all the time.
+Halo is not the first device to do this. [feelSpace's naviBelt](https://feelspace.de/en) already sells a 16-motor navigation belt for blind and low-vision users, and [Ashirase](https://sj.jst.go.jp/news/202410/n1015-02n.html) sells an in-shoe vibration guide in Japan. What Halo adds, as a concept, is the "ask, choose, walk" app flow for everyday walkers and a fully open design. Price, battery life and comfort against these products are unknown.
+
+## From concept to product
+1. **One custom circuit board** instead of stacked breakout boards. The stack is why the pod is about 25 mm thick. The thinner size is not estimated here.
+2. **User tests while walking:** pulse timing, strength, 8 vs 16 motors. Battery life and weight need a working prototype.
+3. **Safe to sell:** housing material, strap fabric, skin contact and washing, radio and battery certifications. None of that is done.
 
 ## Rebuild everything (CPU only, Python 3.11+)
 ```bash
@@ -53,6 +67,7 @@ python model/blueprint.py out  # sheet 01
 python model/sheet02.py out    # sheet 02
 python model/step3.py out      # parts list, sheets 03 and 04
 python model/render.py out     # still renders
+python model/export.py out     # STEP files
 ```
 To rebuild the demo model with the real board geometry, fetch only the three Adafruit models (about 19 MB):
 ```bash
@@ -65,7 +80,7 @@ python demo/build_demo.py      # writes index.html
 ## Repository layout
 ```
 index.html      the demo page (also served by GitHub Pages)
-model/          halo.py (CAD model), check.py, looks.py, blueprint.py, sheet02.py, step3.py, render.py
+model/          halo.py (CAD model), check.py, looks.py, blueprint.py, sheet02.py, step3.py, render.py, export.py
 cad/            STEP files, the demo model (GLB) and parts data
 drawings/       blueprint sheets 01–04 (PDF + PNG)
 bom/            parts list (Markdown + CSV)
@@ -75,7 +90,8 @@ docs/           SPEC.md (product research), PROCESS.md (how it was built)
 
 ## Honest status
 - Not built or tested on a body. Fits, gaps and clearances are checked in CAD only.
-- Main pod is 23.9 mm thick, over the 20 mm target. The cost of putting the USB-C port, status light and button on the outside.
+- Main pod is 24.9 mm thick, over the 20 mm target: the Feather sits on the outer layer for the USB-C port, light and button, and the mid-deck adds 1 mm. A custom board is the fix (see above).
+- Strap pins, heat stakes and grip pads are design choices; pin part number and pad material are TBD.
 - Which of the Feather's two onboard buttons is BOOT is still to verify.
 - The motor-driver 3D model is Adafruit's older, smaller board revision; the mux and battery are drawn simplified.
 - Battery life, weight and price: not measured. App screens in the demo are a concept mockup with sample content.

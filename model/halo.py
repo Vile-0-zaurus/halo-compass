@@ -31,6 +31,16 @@ LIGHTPIPE_D = 2.4                # DESIGN
 PLUNGER_D, PLUNGER_PROUD = 3.0, 0.8   # DESIGN: plunger diameter, how far it stands out of the cover
 CLIP_W, CLIP_T = 5.0, 1.2        # DESIGN: motor-pod strap clip width and thickness (v4: slimmer)
 LOGO_SIZE, LOGO_DEPTH = 8.0, 0.6  # DESIGN: engraved "HALO" on the cover
+DECK_T = 1.0                     # DESIGN: mid-deck between the two board layers
+STAKE_HEAD, STAKE_HEAD_H = 3.6, 0.9   # DESIGN: heat-stake head after melting
+LUG_L, LUG_H, LUG_Z, PIN_D = 4.0, 6.0, STRAP_W + 4.0, 1.8   # DESIGN: strap lug and pin
+GRIP_T = 0.45                    # DESIGN: silicone grip pad in each motor-pod clip
+# Mounting holes, relative to each model's bbox centre. Feather: Adafruit board file (5323 = 5477 board),
+# BNO085: Adafruit 4754 board file (via dims.yaml). (x, y, hole diameter)
+FE_PCB_BOTTOM, BNO_PCB_BOTTOM = -3.185, -4.53 / 2
+FE_HOLES = [(2.54 - 25.03, 2.54 - 11.43, 2.5), (2.54 - 25.03, 20.32 - 11.43, 2.5),
+            (48.26 - 25.03, 1.8415 - 11.43, 2.2), (48.26 - 25.03, 20.955 - 11.43, 2.2)]
+BNO_HOLES = [(x - 12.7, y - 11.43, 2.5) for x in (2.54, 22.86) for y in (2.54, 20.32)]
 
 def pocket(*dims):
     return tuple(d + 2 * CLEARANCE for d in dims)
@@ -55,6 +65,7 @@ COLORS = {
     "bno": (0.56, 0.30, 0.78), "mux": (0.10, 0.60, 0.62), "battery": (0.95, 0.55, 0.15), "buckle": (0.15, 0.16, 0.18),
     "shell_inner": (0.90, 0.90, 0.91), "shell_cover": (0.94, 0.94, 0.95), "lightpipe": (0.85, 0.95, 1.0),
     "plunger": (0.25, 0.27, 0.30), "clip": (0.20, 0.21, 0.23),
+    "deck": (0.55, 0.58, 0.62), "stake": (0.82, 0.83, 0.85), "pin": (0.70, 0.72, 0.75), "grip": (0.12, 0.12, 0.13),
 }
 
 @dataclass
@@ -80,9 +91,7 @@ def build(waist_mm=900.0, battery="1200"):
     R = waist_mm / (2 * math.pi)
     parts: list[Part] = []
 
-    # Strap ring
-    strap = Cylinder(R + STRAP_T, STRAP_W) - Cylinder(R, STRAP_W)
-    parts.append(Part("strap", "strap", strap))
+    # strap: built after the main pod is placed, because its two halves end at the pod's strap pins
 
     # ---------- main pod, built in its own frame ----------
     rho = POD_CURVE_WAIST / (2 * math.pi) + STRAP_T     # inner shell radius
@@ -104,7 +113,7 @@ def build(waist_mm=900.0, battery="1200"):
     ]
     r_a = rho + WALL
     t_a = max(sagitta_out(r_a, L, T) - r_a for _, _, L, H, T, _, _ in inner_a)
-    r_b = r_a + t_a
+    r_b = r_a + t_a + DECK_T          # v4: mid-deck between the layers carries the outer boards
     uB0 = -(LRA[0] / 2 + 2 * W)
     fe_u = uB0 + FEATHER[0] / 2
     inner_b = [
@@ -158,6 +167,23 @@ def build(waist_mm=900.0, battery="1200"):
             print("shell fillet skipped:", e)
     cavity = sector(rho + WALL, r_out - WALL, a0 + pad, a1 - pad, POD_HEIGHT_INNER)
     shell = shell_outer - cavity
+    deck = sector(r_b - DECK_T, r_b, a0 + pad, a1 - pad, POD_HEIGHT_INNER)
+
+    # ---- v4 board retention: heat-staked posts through the real mounting holes ----
+    def on_board(entry, r_layer, T):       # board frame -> pod frame for any pocket entry
+        phi = entry[5] / r_layer
+        return lambda local: Rot(0, 0, math.degrees(phi)) * Pos(0, -(r_layer + T / 2), entry[6]) * Rot(90, 0, 0) * local
+    def stakes(tf, T, pcb_bottom, holes, prefix):
+        out = []
+        for i, (hx, hy, d) in enumerate(holes):
+            z0, top = -T / 2, pcb_bottom + 1.6
+            post = Pos(hx, hy, (z0 + top) / 2) * Cylinder(d / 2 - 0.15, top - z0)
+            head = Pos(hx, hy, top + STAKE_HEAD_H / 2) * Cylinder(STAKE_HEAD / 2, STAKE_HEAD_H)
+            out.append((f"{prefix}{i}", tf(post + head)))
+        return out
+    fe_e = next(x for x in inner_b if x[0] == "feather"); bn_e = next(x for x in inner_a if x[0] == "bno085")
+    stake_parts = stakes(on_board(fe_e, r_b, FEATHER[2]), FEATHER[2], FE_PCB_BOTTOM, FE_HOLES, "stake_fe") + \
+                  stakes(on_board(bn_e, r_a, BNO[2]), BNO[2], BNO_PCB_BOTTOM, BNO_HOLES, "stake_bno")
 
     # ---- v3 product details, positioned from the real Feather model (Adafruit 5323) ----
     # board frame: X long (USB-C at -X), Y short, Z component side; origin = model bbox centre
@@ -177,6 +203,17 @@ def build(waist_mm=900.0, battery="1200"):
     # split into body-side tray and outer cover at the layer boundary (snap-fit, design)
     big = Cylinder(r_b, h_out * 3)
     tray, cover = shell & big, shell - big
+    # ---- v4 strap anchors: a lug on each end of the tray; each strap half wraps a pin (like a watch band) ----
+    lug_pins = []
+    for sign, a_end in ((-1, a0), (1, a1)):
+        rl0, rl1 = rho - STRAP_T - 1.4, rho + LUG_H
+        cx, cr = sign * LUG_L / 2, rho - STRAP_T / 2
+        lug = Pos(cx, -(rl0 + rl1) / 2, 0) * Box(LUG_L, rl1 - rl0, LUG_Z)
+        lug = lug - Pos(cx, -(cr - 1.0), 0) * Box(LUG_L * 3, STRAP_T + 3.4, STRAP_W + 0.4)   # slot open to the body side (watch-style lug: two cheeks + pin), 0.7 mm play above the strap
+        lug = lug - Pos(cx, -cr, 0) * Cylinder((PIN_D + 0.1) / 2, LUG_Z + 2)               # pin hole
+        rot = Rot(0, 0, math.degrees(a_end))
+        tray = tray + rot * lug
+        lug_pins.append(rot * Pos(cx, -cr, 0) * Cylinder(PIN_D / 2, LUG_Z))
     if STYLE:   # engraved logo on the cover, over the outer driver columns (design)
         try:
             from build123d import Text, extrude
@@ -203,6 +240,19 @@ def build(waist_mm=900.0, battery="1200"):
     gap = min_max_dist(yc)[1] - target
 
     parts.append(Part("shell_inner", "shell_inner", place * tray, -math.pi / 2))
+    parts.append(Part("deck", "deck", place * deck, -math.pi / 2))
+    for n, st in stake_parts:
+        parts.append(Part(n, "stake", place * st, -math.pi / 2 + (fphi if "fe" in n else bn_e[5] / r_a)))
+    pin_angles = []
+    for i, pn in enumerate(lug_pins):
+        pw = place * pn
+        parts.append(Part(f"pin{i}", "pin", pw, -math.pi / 2))
+        c = pw.center(); pin_angles.append(math.atan2(c.X, -c.Y))
+    # strap: one band from pin to pin round the back (buckle), no strap under the pod; each end is sewn into a loop round its pin
+    gap_a = (PIN_D / 2 + 0.2) / R
+    strap = (Cylinder(R + STRAP_T, STRAP_W) - Cylinder(R, STRAP_W)) - \
+            sector(R - 1, R + STRAP_T + 1, pin_angles[0] - gap_a, pin_angles[1] + gap_a, STRAP_W * 2)
+    parts.insert(0, Part("strap", "strap", strap))
     parts.append(Part("shell_cover", "shell_cover", place * cover, -math.pi / 2))
     parts.append(Part("lightpipe", "lightpipe", place * pipe, -math.pi / 2 + fphi))
     parts.append(Part("plunger", "plunger", place * plunger, -math.pi / 2 + fphi))
@@ -239,11 +289,14 @@ def build(waist_mm=900.0, battery="1200"):
         if STYLE:   # C-clip: bridge on the body side + posts beside the strap + arms to the pod
             cw, ct = CLIP_W, CLIP_T
             zs = STRAP_W / 2
-            clip = Pos(0, R - ct / 2 - 0.1, 0) * Box(cw, ct, STRAP_W + 2 * ct)   # 0.1 mm: flat bridge vs curved strap
+            g = GRIP_T + 0.15   # room for the grip pad between bridge and strap
+            clip = Pos(0, R - ct / 2 - g, 0) * Box(cw, ct, STRAP_W + 2 * ct)
             for sgn in (1, -1):
-                clip = clip + Pos(0, R + STRAP_T / 2, sgn * (zs + ct / 2)) * Box(cw, STRAP_T, ct)
+                clip = clip + Pos(0, R + (STRAP_T - g) / 2, sgn * (zs + ct / 2)) * Box(cw, STRAP_T + g, ct)
                 clip = clip + Pos(0, R + STRAP_T + ct / 2, sgn * (H / 2 + (zs + ct - H / 2) / 2)) * Box(cw, ct, zs + ct - H / 2)
             parts.append(Part(f"clip{k}", "clip", rot * clip, ang))
+            grip = Pos(0, R - 0.125 - GRIP_T / 2, 0) * Box(cw - 0.6, GRIP_T, STRAP_W - 1)   # silicone pad: holds the pod in place
+            parts.append(Part(f"grip{k}", "grip", rot * grip, ang))
         parts.append(Part(f"lra{k}", "lra", rot * lra, ang))
 
     if STYLE:

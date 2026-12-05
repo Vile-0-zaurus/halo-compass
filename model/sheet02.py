@@ -60,10 +60,10 @@ def main(out="out"):
 
     # ---------- main pod, exploded outward by layer ----------
     D = 42.0
-    pod_names = [n for n, m in meta.items() if 1 <= m["step"] <= 10]
+    pod_names = [n for n, m in meta.items() if 1 <= m["step"] <= 11]
     items, balloons, seen = [], [], set()
-    offs = {1: (0, 60), 2: (30, 55), 3: (-10, 62), 4: (-30, -60), 5: (40, 58), 6: (-10, -62),
-            7: (-55, 45), 8: (45, -55), 9: (70, 45), 10: (75, -20)}
+    offs = {1: (0, 60), 2: (30, 55), 3: (-10, 62), 4: (-30, -60), 5: (40, 58), 6: (-60, 30), 7: (-10, -62),
+            8: (-55, 45), 9: (45, -55), 10: (70, 45), 11: (75, -20)}
     for n in pod_names:
         p, m = byname[n], meta[n]
         dist = m["layer"] * D if n != "lra_back" else -22.0
@@ -79,15 +79,16 @@ def main(out="out"):
 
     # ---------- motor pod detail (steps 11), buckle (12) ----------
     det = []
-    mp, lr, cl = byname["motor_pod0"], byname["lra0"], byname["clip0"]
-    det.append((moved(mp, 0), "motor_pod", False)); det.append((moved(lr, 16), "lra", False)); det.append((moved(cl, -12), "clip", False))
+    mp, lr, cl, gp = byname["motor_pod0"], byname["lra0"], byname["clip0"], byname["grip0"]
+    det.append((moved(mp, 0), "motor_pod", False)); det.append((moved(lr, 16), "lra", False))
+    det.append((moved(cl, -14), "clip", False)); det.append((moved(gp, -7), "grip", False))
     c = moved(mp, 0).center()
     ax2 = fig.add_axes([0.64, 0.56, 0.34, 0.36], projection="3d")
-    draw(ax2, det, [((c.X, c.Y, c.Z), 11, (55, 35))], elev=20, azim=35,
+    draw(ax2, det, [((c.X, c.Y, c.Z), 12, (55, 35))], elev=20, azim=35,
          lo=(-30, 125, -28), hi=(30, 180, 28), max_edge=3.0)
-    fig.text(0.65, 0.935, "2  MOTOR POD ×7 (pod, motor, clip)  ·  step 11", fontsize=9.5, weight="bold", color=INK)
-    fig.text(0.65, 0.57, "Motor pulled out of the pod (outward), clip pulled off (toward the body).\n"
-             "Step 12: buckle off; the strap is left.", fontsize=7.8, color=INK)
+    fig.text(0.65, 0.935, "2  MOTOR POD ×7 (pod, motor, clip, grip pad)  ·  step 12", fontsize=9.5, weight="bold", color=INK)
+    fig.text(0.65, 0.57, "Motor pulled out of the pod (outward); grip pad and clip pulled off (toward the body).\n"
+             "Step 13: buckle off; the strap is left.", fontsize=7.8, color=INK)
 
     # ---------- step table ----------
     ax5 = fig.add_axes([0.03, 0.08, 0.94, 0.27]); ax5.axis("off")
@@ -100,12 +101,17 @@ def main(out="out"):
         ax5.text(x, y, c_, fontsize=8, weight="bold", color=INK, transform=ax5.transAxes)
     ax5.plot([0, 1], [y - 0.035, y - 0.035], color=INK, lw=0.8, transform=ax5.transAxes)
     for i, (text, names) in enumerate(STEPS):
-        y -= 0.074
+        y -= 0.068
         kinds = sorted({meta[n]["kind"] for n in names})
         titles = ", ".join(dict.fromkeys(KIND_INFO[k][0] for k in kinds))
         partnos = ", ".join(dict.fromkeys(KIND_INFO[k][2] for k in kinds if KIND_INFO[k][2] != "design")) or "design"
-        nset = len(names) // len(kinds)
-        qty = len(names) if len(kinds) == 1 else (f"{nset} set" + ("s" if nset > 1 else "")) if len(names) % len(kinds) == 0 else len(names)
+        cnt = [sum(meta[n]["kind"] == k for n in names) for k in kinds]
+        if len(kinds) == 1:
+            qty = cnt[0]
+        elif len(set(cnt)) == 1:
+            qty = f"{cnt[0]} set" + ("s" if cnt[0] > 1 else "")
+        else:
+            qty = " + ".join(str(c) for c in cnt)
         for x, v in zip(xs, [str(i + 1), text, titles, str(qty), partnos]):
             ax5.text(x, y, v[:70], fontsize=7.6, color=INK, transform=ax5.transAxes)
         ax5.plot([0, 1], [y - 0.03, y - 0.03], color="#c9cfd6", lw=0.5, transform=ax5.transAxes)
@@ -113,7 +119,7 @@ def main(out="out"):
     tb = fig.add_axes([0.62, 0.02, 0.365, 0.045]); tb.axis("off"); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     tb.add_patch(plt.Rectangle((0, 0), 1, 1, fill=False, ec=INK, lw=1.1))
     tb.text(0.02, 0.6, "HALO COMPASS  ·  Teardown / exploded assembly", fontsize=9, weight="bold", color=INK)
-    tb.text(0.02, 0.16, f"Sheet 02 · Rev B · {datetime.date(2026, 12, 5)} · concept design, not prototype-validated · halo.py + looks.py",
+    tb.text(0.02, 0.16, f"Sheet 02 · Rev C · {datetime.date(2026, 12, 5)} · concept design, not prototype-validated · halo.py + looks.py",
             fontsize=7, color=INK)
     fig.savefig(f"{out}/halo_sheet02_teardown.png", facecolor="white")
     fig.savefig(f"{out}/halo_sheet02_teardown.pdf", facecolor="white")

@@ -80,6 +80,21 @@ footer{color:var(--mute);font-size:13px}footer a{color:inherit}
 .mic{margin-top:auto;align-self:center;width:56px;height:56px;border-radius:50%;background:#e5383b;display:grid;place-items:center;color:#fff;font:600 13px Inter,sans-serif}
 .navcard{background:#121820;color:#fff;border-radius:16px;padding:14px}.navcard .big{font:600 30px "Space Grotesk",sans-serif}
 .mini{display:block;margin:6px auto 0}
+.mic{border:0;cursor:pointer}button.opt{text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.mut{margin:0;color:#5b6672}.ctr{margin:0;text-align:center}
+.sbtn{border:0;border-radius:12px;padding:10px 12px;background:#121820;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}.sbtn.ghost{background:#e6e9ed;color:#121820}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.set{display:flex;justify-content:space-between;border-bottom:1px solid #dde2e8;padding:8px 0;font-size:13.5px}.set span{color:#5b6672}
+.appwrap{display:grid;gap:10px;justify-items:center}
+.sdots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:340px}
+.sdot{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;font:500 12.5px Inter,sans-serif;cursor:pointer}
+.sdot[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px}.cmp th,.cmp td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{color:var(--mute);font-weight:500;font-size:13px}.cmp tr.me td{background:color-mix(in srgb,var(--red) 7%,transparent)}.cmp td:first-child{font-weight:600}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.note{margin:14px 0 0;color:var(--mute);font-size:14px;max-width:75ch}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.prod .card b{display:block;font:600 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+@media(max-width:900px){.prod{grid-template-columns:minmax(0,1fr)}}
 .sample{font-size:11px;color:#8b97a4;text-align:center}
 .feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .feat .card b{display:block;font:600 17px "Space Grotesk",sans-serif;margin-bottom:4px}
@@ -118,10 +133,10 @@ table.specs{width:100%;border-collapse:collapse;font-size:15px}
     </div>
     <aside class="side">
       <div class="card steps" id="steps">
-        <div class="row" style="justify-content:space-between"><span style="color:var(--mute);font-size:14px">Teardown step</span><span style="color:var(--mute);font-size:14px" id="stepOf">0 / 12</span></div>
+        <div class="row" style="justify-content:space-between"><span style="color:var(--mute);font-size:14px">Teardown step</span><span style="color:var(--mute);font-size:14px" id="stepOf">0 / 13</span></div>
         <div class="stepno" id="stepNo">0</div>
         <div class="steptext" id="stepText">Fully assembled. Press Next to take it apart.</div>
-        <input type="range" id="stepSlider" min="0" max="12" value="0" aria-label="Teardown step">
+        <input type="range" id="stepSlider" min="0" max="13" value="0" aria-label="Teardown step">
         <div class="row"><button class="btn" id="backBtn">◀ Assemble</button><button class="btn primary" id="nextBtn">Take apart ▶</button></div>
       </div>
       <div class="card" id="info"><h2>Overview</h2><p>Loading…</p></div>
@@ -144,7 +159,8 @@ table.specs{width:100%;border-collapse:collapse;font-size:15px}
       <button class="hstep" data-s="1"><span class="hn">2</span><span><b>Choose</b><span>The app shows 2–3 real places from a maps database, each with one line on when to pick it. The AI ranks; it never invents places or routes.</span></span></button>
       <button class="hstep" data-s="2"><span class="hn">3</span><span><b>Walk and feel</b><span>Phone in your pocket. The band knows which way you face and buzzes the motor that points along the route.</span></span></button>
     </div>
-    <div class="phone" aria-label="Companion app concept"><div class="screen"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="sbody" id="sbody"></div></div></div>
+    <div class="appwrap" id="appwrap"><div class="phone" aria-label="Companion app concept, clickable"><div class="screen"><div class="sbar"><span>9:41</span><span>●●● ▮</span></div><div class="sbody" id="sbody"></div></div></div>
+      <div class="sdots" id="sdots" role="toolbar" aria-label="App screens"></div><p class="sample" style="margin:0">Tap inside the phone, or pick a screen. 7-screen concept.</p></div>
   </div>
 </section>
 
@@ -156,6 +172,31 @@ table.specs{width:100%;border-collapse:collapse;font-size:15px}
     <div class="card"><b>One motor, one meaning</b><p>8 motors, 45° apart. In studies, location on a waist belt was understood without training.</p></div>
     <div class="card"><b>Its own compass</b><p>A BNO085 sensor tracks which way you face, so turning your body updates the buzz instantly.</p></div>
     <div class="card"><b>Charges like a phone</b><p>USB-C in the end of the pod, a status light, one button. No screen by design.</p></div>
+  </div>
+</section>
+
+<section class="band sec" id="why">
+  <h2>Why a belt, and not a smartwatch?</h2>
+  <p class="lead">A watch can only say "turn now, left or right" at a junction. A ring of 8 motors can point in any of 8 directions all the time, so you feel where the goal is, not just the next turn. Halo is not the first device to do this; here is how it sits next to what exists.</p>
+  <div class="tscroll"><table class="cmp">
+    <thead><tr><th>Option</th><th>Where you feel it</th><th>What it tells you</th><th>Hands and eyes</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Phone map</td><td>Screen, voice</td><td>Map, arrows, spoken turns</td><td>Hand or ears busy, eyes on screen</td><td>Everywhere</td></tr>
+      <tr><td>Smartwatch (e.g. Apple Watch Maps)</td><td>Wrist</td><td>Tone and tap patterns before a junction: one pattern for right, one for left</td><td>Hands free; glance for details</td><td>On sale</td></tr>
+      <tr><td>In-shoe insert (Ashirase)</td><td>Foot</td><td>Vibration at the left, right or front of the shoe</td><td>Hands free; made for people with low vision</td><td>On sale in Japan (2024)</td></tr>
+      <tr><td>Haptic belt (feelSpace naviBelt)</td><td>Waist, 16 vibration units</td><td>Direction to the goal or to north, all round</td><td>Hands free; made for blind and low-vision users</td><td>On sale</td></tr>
+      <tr class="me"><td>Halo Compass</td><td>Waist, 8 motors</td><td>Direction along the route, all round, plus an app that helps you pick the place</td><td>Hands free, eyes up; aimed at everyday walkers</td><td>Concept design only</td></tr>
+    </tbody></table></div>
+  <p class="note">Honest position: feelSpace already sells a navigation belt, and haptic direction around the waist is well studied. What Halo adds, as a concept, is the "ask, choose, walk" app flow for sighted walkers and an open, fully documented design (CAD, drawings, parts list). Price, battery life and comfort against these products are not known yet. Sources: Apple Watch User Guide, feelspace.de, Ashirase press coverage (Kyodo, Oct 2024).</p>
+</section>
+
+<section class="band sec" id="production">
+  <h2>From concept to product</h2>
+  <p class="lead">This design is built from off-the-shelf development boards so every size can be checked against a datasheet. A real product would change three things first.</p>
+  <div class="prod">
+    <div class="card"><b>One custom circuit board</b><p>The Feather, 8 driver boards, mux and IMU are separate breakout boards stacked in two layers. That stack is why the pod is about 25 mm thick. One custom board with the same chips is the main way to make it thinner. The new thickness is not estimated here.</p></div>
+    <div class="card"><b>Test with people</b><p>Pulse timing, motor strength and the number of motors (8 vs 16) need user tests while walking. Battery life and weight need a working prototype. Until then, those numbers say "not measured".</p></div>
+    <div class="card"><b>Make it safe to sell</b><p>Choose the housing material and strap fabric, check skin contact and washing, and get the radio and battery certifications needed for each market. None of that is done.</p></div>
   </div>
 </section>
 
@@ -185,7 +226,7 @@ table.specs{width:100%;border-collapse:collapse;font-size:15px}
 </section>
 
 __FILES__
-<footer class="band">Concept design, not prototype-validated. Waist 90 cm, 1200 mAh battery. Board 3D models © Adafruit Industries, MIT license (<a href="https://github.com/adafruit/Adafruit_CAD_Parts">Adafruit_CAD_Parts</a>); the Feather is shown with model 5323, the same board as 5477; the motor-driver model is an older, smaller board revision. Mux and battery are drawn simplified. Housings, strap, buckle, clips, light pipe and plunger are design choices. App screens are a concept mockup with sample content. Studio lighting: CC0 HDRI via pmndrs/assets (Poly Haven).</footer>
+<footer class="band">Concept design, not prototype-validated. Waist 90 cm, 1200 mAh battery. Board 3D models © Adafruit Industries, MIT license (<a href="https://github.com/adafruit/Adafruit_CAD_Parts">Adafruit_CAD_Parts</a>); the Feather is shown with model 5323, the same board as 5477; the motor-driver model is an older, smaller board revision. Mux and battery are drawn simplified. Housings, mid-deck, heat stakes, strap pins, grip pads, strap, buckle, clips, light pipe and plunger are design choices. App screens are a concept mockup with sample content. Studio lighting: CC0 HDRI via pmndrs/assets (Poly Haven).</footer>
 
 <script type="module">
 import * as THREE from "three";
@@ -201,14 +242,14 @@ const $ = id => document.getElementById(id);
 const fig = $("fig"), status = $("status"), tip = $("tip");
 const SECT = ["front","front-right","right","back-right","back","back-left","left","front-left"];
 const MODES = {
-  overview:{t:"Overview",d:"The band sits on the waist. The main pod at the back holds the electronics; seven small pods hold one motor each and slide along the strap.",kv:[["Waist (model)","90 cm"],["Main pod","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Motor pod","18.9 × 15 × 9.45 mm"],["Max gap to body","4.8 mm (70–120 cm)"]],match:null},
-  pod:{t:"Main pod",d:"Two halves: a graphite tray against the body and a white cover. USB-C in the end wall, a light window and a button on the cover.",kv:[["Size","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Inner radius","145.2 mm"],["Wall","2.0 mm (design)"],["Ports","USB-C, light, button"]],match:k=>!/motor_pod|clip|strap|buckle|^lra$/.test(k)},
+  overview:{t:"Overview",d:"The band sits on the waist. The main pod at the back holds the electronics and is pinned to the strap. Seven small pods hold one motor each; they clamp onto the strap and slide only with a firm push.",kv:[["Waist (model)","90 cm"],["Main pod","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Motor pod","18.9 × 15 × 9.45 mm"],["Max gap to body","4.8 mm (70–120 cm)"]],match:null},
+  pod:{t:"Main pod",d:"Two halves: a graphite tray against the body and a white cover. The strap is pinned into a lug at each end, like a watch band. Inside, a mid-deck carries the outer boards; boards are heat-staked through their own mounting holes.",kv:[["Size","134 × 47 × " + META.info.pod_thick.toFixed(1) + " mm"],["Inner radius","145.2 mm"],["Wall","2.0 mm (design)"],["Ports","USB-C, light, button"]],match:k=>!/motor_pod|clip|grip|strap|buckle|^lra$/.test(k)},
   brain:{t:"Brain + battery",d:"Feather ESP32-S3 on the outer layer, so its USB-C port, RGB LED and button reach the cover. Battery on the inner layer.",kv:[["MCU board","Adafruit 5477"],["3D model shown","5323 (same board)"],["Battery","1200 mAh, Adafruit 258"],["Charging","USB-C on the Feather"]],match:k=>/feather|battery|lightpipe|plunger/.test(k)},
   drv:{t:"8 motor drivers",d:"One DRV2605L per motor: 5 on the outer layer, 3 on the inner. The mux gives each its own I2C channel.",kv:[["Part","Adafruit 2305"],["Qty","8"],["Board (current)","25.8 × 17.8 × 4.6 mm"],["3D model shown","older revision"]],match:k=>/drv|mux/.test(k)},
   imu:{t:"Compass (IMU)",d:"BNO085 at the far end of the inner layer, away from the battery and the motor magnets.",kv:[["Part","Adafruit 4754"],["Board","25.6 × 22.7 × 4.6 mm"],["To nearest motor","≥ 45 mm"],["Magnet effect","to verify by test"]],match:k=>/bno/.test(k)},
-  motors:{t:"Vibration motors",d:"Vybronics coin LRAs, one every 45°. Motor 0 at the navel; motor 4 lives inside the main pod.",kv:[["Part","VG1040003D"],["Size","Ø10 × 4.05 mm"],["Qty","8"],["Spacing at 90 cm","11.25 cm"]],match:k=>/lra|motor_pod|clip/.test(k)},
+  motors:{t:"Vibration motors",d:"Vybronics coin LRAs, one every 45°. Motor 0 at the navel; motor 4 lives inside the main pod.",kv:[["Part","VG1040003D"],["Size","Ø10 × 4.05 mm"],["Qty","8"],["Spacing at 90 cm","11.25 cm"]],match:k=>/lra|motor_pod|clip|grip/.test(k)},
   explode:{t:"Exploded view",d:"Layers move outward from the body: back motor, inner layer, outer layer, light pipe and plunger, cover.",kv:[["Layers","2 + cover"],["Overlaps","none (checked)"],["Strap cut","none (checked)"],["Boards in pockets","11 checked"]],match:null},
-  apart:{t:"Take it apart",d:"Step through the teardown. Back reassembles it. Point at any part for what it is.",kv:[["Steps","12"],["Order","outside to inside"],["Numbers","match blueprint sheet 02"],["Removed parts","float out and fade"]],match:null},
+  apart:{t:"Take it apart",d:"Step through the teardown, from cover to strap pins. Back reassembles it. Point at any part for what it is.",kv:[["Steps",String(META.steps.length)],["Order","outside to inside"],["Numbers","match blueprint sheet 02"],["Removed parts","float out and fade"]],match:null},
 };
 let mode = "overview", target = 60, heading = 0, spin = true, spinWanted = true, seeThrough = "auto";
 let explodeT = 0, explodeGoal = 0, step = 0;
@@ -314,6 +355,10 @@ const MAT = {
   strap: { color: 0xffffff, roughness: .95, metalness: 0, envMapIntensity: .25 },
   buckle: { color: 0x3a3f46, roughness: .35, metalness: .75 },
   lra: { color: 0xb9bec4, roughness: .3, metalness: .8 },
+  deck: { color: 0x4a5058, roughness: .7, metalness: 0 },
+  stake: { color: 0x3a4047, roughness: .7, metalness: 0 },
+  pin: { color: 0xc9ced4, roughness: .22, metalness: .95 },
+  grip: { color: 0x15181c, roughness: .95, metalness: 0 },
 };
 /* woven strap with stitched edges: UVs from angle (u) and height (v) */
 const weave = (() => { const c = document.createElement("canvas"); c.width = 512; c.height = 64; const g = c.getContext("2d");
@@ -415,7 +460,7 @@ function setStep(n, silent) {
   $("stepSlider").value = step; $("stepNo").textContent = step; $("stepOf").textContent = `${step} / ${META.steps.length}`;
   $("stepText").textContent = step === 0 ? "Fully assembled. Press Take apart to remove the first part." : META.steps[step - 1].text;
   $("backBtn").disabled = step === 0; $("nextBtn").disabled = step === META.steps.length;
-  if (!silent && step >= 11) camGoal = { pos: new THREE.Vector3(4.4, 2.6, 4.9), tgt: new THREE.Vector3(0, 0.15, 0) };
+  if (!silent && step >= META.steps.length - 1) camGoal = { pos: new THREE.Vector3(4.4, 2.6, 4.9), tgt: new THREE.Vector3(0, 0.15, 0) };
   else if (!silent && mode === "apart") camGoal = { follow: true };
 }
 $("nextBtn").onclick = () => setStep(step + 1);
@@ -542,18 +587,28 @@ function frame(now) {
 }
 
 /* ---------- how it works: app concept screens ---------- */
+const SAMPLE = `<p class="sample">Concept mockup · sample content</p>`;
+const ring = act => `<svg class="mini" width="150" height="150" viewBox="-75 -75 150 150"><circle r="54" fill="none" stroke="#c9cfd6" stroke-width="10"/>${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; const on = act === "all" || i === act; return `<circle cx="${(Math.sin(a) * 54).toFixed(1)}" cy="${(-Math.cos(a) * 54).toFixed(1)}" r="${on ? 9 : 6}" fill="${on ? "#e5383b" : "#121820"}"/>`; }).join("")}<text y="5" text-anchor="middle" font-size="12" fill="#5b6672">you</text></svg>`;
 const SCREENS = [
-  `<h3>Where to?</h3><p style="margin:0;color:#5b6672">Hold the button and ask.</p><div class="bubble">A quiet café with a view</div><div class="mic">Hold</div><p class="sample">Concept mockup · sample content</p>`,
-  `<h3>3 places nearby</h3><div class="opt pick"><b>Harbour Roasters · 6 min</b><span>Choose if you want the sea view.</span></div><div class="opt"><b>Old Town Books & Coffee · 9 min</b><span>Choose if you want it quiet.</span></div><div class="opt"><b>Hilltop Kiosk · 14 min</b><span>Choose if the walk is the point.</span></div><p class="sample">Concept mockup · sample places · real ones come from a maps database</p>`,
-  `<div class="navcard"><span style="color:#8b97a4;font-size:12px">Harbour Roasters · 4 min left</span><div class="big">Turn right</div><span style="color:#b9c3cd">in 40 m · phone can stay in your pocket</span></div>
-   <svg class="mini" width="150" height="150" viewBox="-75 -75 150 150"><circle r="54" fill="none" stroke="#c9cfd6" stroke-width="10"/>${[0,1,2,3,4,5,6,7].map(i => { const a = i * Math.PI / 4; return `<circle cx="${(Math.sin(a) * 54).toFixed(1)}" cy="${(-Math.cos(a) * 54).toFixed(1)}" r="${i === 2 ? 9 : 6}" fill="${i === 2 ? "#e5383b" : "#121820"}"/>`; }).join("")}<text y="5" text-anchor="middle" font-size="12" fill="#5b6672">you</text></svg>
-   <p style="margin:0;text-align:center;font-weight:600">Band: motor 2 buzzing, right side</p><p class="sample">Concept mockup · sample route</p>`,
+  { k: "Pair", h: `<h3>Pair your band</h3><p class="mut">Hold the button for 3 s until the light pulses blue.</p><div class="opt pick"><b>Halo Compass · HC-2F1</b><span>Found nearby · battery 82%</span></div><button class="sbtn" data-go="1">Connect</button>${SAMPLE}` },
+  { k: "Fit", h: `<h3>Fit check</h3><p class="mut">The band buzzes each motor in turn. Tap where you felt it.</p>${ring(1)}<p class="ctr"><b>Motor 1 · front-right</b></p><div class="row2"><button class="sbtn ghost" data-go="1">Buzz again</button><button class="sbtn" data-go="2">Felt it</button></div>${SAMPLE}` },
+  { k: "Ask", h: `<h3>Where to?</h3><p class="mut">Hold the button and ask.</p><div class="bubble">A quiet café with a view</div><button class="mic" data-go="3">Hold</button>${SAMPLE}` },
+  { k: "Choose", h: `<h3>3 places nearby</h3><button class="opt pick" data-go="4"><b>Harbour Roasters · 6 min</b><span>Choose if you want the sea view.</span></button><button class="opt" data-go="4"><b>Old Town Books & Coffee · 9 min</b><span>Choose if you want it quiet.</span></button><button class="opt" data-go="4"><b>Hilltop Kiosk · 14 min</b><span>Choose if the walk is the point.</span></button><p class="sample">Concept mockup · sample places · real ones come from a maps database</p>` },
+  { k: "Walk", h: `<div class="navcard"><span style="color:#8b97a4;font-size:12px">Harbour Roasters · 4 min left</span><div class="big">Turn right</div><span style="color:#b9c3cd">in 40 m · phone can stay in your pocket</span></div>${ring(2)}<p class="ctr"><b>Band: motor 2 buzzing, right side</b></p><button class="sbtn ghost" data-go="5">Skip to arrival</button><p class="sample">Concept mockup · sample route</p>` },
+  { k: "Arrived", h: `<h3>You're there</h3>${ring("all")}<p class="ctr"><b>All 8 motors: one soft wave</b></p><div class="opt"><b>Harbour Roasters</b><span>0.5 km · 7 min walked</span></div><button class="sbtn" data-go="2">New place</button>${SAMPLE}` },
+  { k: "Settings", h: `<h3>Settings</h3><div class="set"><span>Buzz strength</span><b>Medium</b></div><div class="set"><span>Pulse style</span><b>Short taps</b></div><div class="set"><span>Quiet when standing still</span><b>On</b></div><div class="set"><span>Left-handed button</span><b>Off</b></div><div class="set"><span>Band firmware</span><b>concept</b></div><button class="sbtn ghost" data-go="0">Pair another band</button>${SAMPLE}` },
 ];
-let hs = 0, hsAuto = !reduceMotion;
-function showScreen(i) { hs = i; $("sbody").innerHTML = SCREENS[i]; document.querySelectorAll(".hstep").forEach(b => b.setAttribute("aria-pressed", +b.dataset.s === i)); }
-$("hsteps").addEventListener("click", e => { const b = e.target.closest(".hstep"); if (b) { hsAuto = false; showScreen(+b.dataset.s); } });
-setInterval(() => { if (hsAuto && !document.hidden) showScreen((hs + 1) % 3); }, 4200);
-showScreen(0);
+let hs = 2, hsAuto = !reduceMotion;
+const HMAP = { 0: 2, 1: 3, 2: 4 };
+function showScreen(i) {
+  hs = i; $("sbody").innerHTML = SCREENS[i].h;
+  $("sdots").innerHTML = SCREENS.map((x, j) => `<button class="sdot" data-go="${j}" aria-pressed="${j === i}" title="${x.k}">${x.k}</button>`).join("");
+  document.querySelectorAll(".hstep").forEach(b => b.setAttribute("aria-pressed", HMAP[+b.dataset.s] === i));
+}
+$("hsteps").addEventListener("click", e => { const b = e.target.closest(".hstep"); if (b) { hsAuto = false; showScreen(HMAP[+b.dataset.s]); } });
+$("appwrap").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { hsAuto = false; showScreen(+b.dataset.go); } });
+setInterval(() => { if (hsAuto && !document.hidden) showScreen(hs >= 4 ? 2 : hs + 1); }, 4200);
+showScreen(2);
 
 /* ---------- specs (every number from the model or a datasheet) ---------- */
 const SPECS = [
@@ -567,6 +622,7 @@ const SPECS = [
   ["Motor drivers", "8 × TI DRV2605L behind a TCA9548A I2C mux"],
   ["Battery", "1200 mAh LiPo, protected (2000 mAh option)"],
   ["Charging and controls", "USB-C · status light · one button · no screen"],
+  ["Mounting", "Strap pinned into lugs on the main pod · boards heat-staked through their mounting holes · motor pods clamp on with grip pads"],
   ["Electronics cost, known parts", "$161–$180 (prices seen Nov 2026)"],
   ["Battery life · weight · price", "Not measured yet"],
 ];

@@ -178,22 +178,24 @@ def main(out="out", battery="1200"):
         "4. IMU at the end opposite the battery, ≥ 45 mm from any LRA",
         "   (magnet interference: to verify by test, SPEC §12).",
         f"5. Pod thickness {ro-rho:.1f} mm vs 20 mm target: {ro-rho-20:.1f} mm over (Feather on the",
-        "   outer layer for USB-C, light window and button access).",
+        "   outer layer for USB-C, light and button; +1.0 mm mid-deck).",
         "6. Checks PASS at waist 70 / 90 / 120 cm, both batteries:",
         "   no overlaps, nothing cuts the strap.",
         "7. Shell in two halves (tray + cover, snap-fit). USB-C opening in",
         "   the end wall, light pipe over the Feather LED, plunger over its",
         "   onboard button (BOOT position to verify). Sheet 02: teardown.",
+        "8. Mounting: strap pinned into a lug at each tray end; 1.0 mm mid-deck;",
+        "   Feather + BNO085 heat-staked through their own mounting holes.",
     ]
     for i, n in enumerate(notes):
-        ax6.text(0, 1.02 - i * 0.066, n, fontsize=7.4 if i else 9, weight="bold" if i == 0 else None,
+        ax6.text(0, 1.02 - i * 0.058, n, fontsize=7.4 if i else 9, weight="bold" if i == 0 else None,
                  color=INK, transform=ax6.transAxes)
 
     # ---------- TITLE BLOCK ----------
     tb = fig.add_axes([0.67, 0.02, 0.315, 0.05]); tb.axis("off"); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     tb.add_patch(plt.Rectangle((0, 0), 1, 1, fill=False, ec=INK, lw=1.1))
     tb.text(0.02, 0.62, "HALO COMPASS  ·  Main pod + motor pod  ·  General arrangement", fontsize=9, weight="bold", color=INK)
-    tb.text(0.02, 0.18, f"Sheet 01 · Rev C · {datetime.date(2026,12,5)} · units mm · battery {battery} mAh · "
+    tb.text(0.02, 0.18, f"Sheet 01 · Rev D · {datetime.date(2026,12,5)} · units mm · battery {battery} mAh · "
             f"build123d model halo.py", fontsize=7.2, color=INK)
     fig.savefig(f"{out}/halo_sheet01_main_pod.png", facecolor="white")
     fig.savefig(f"{out}/halo_sheet01_main_pod.pdf", facecolor="white")
